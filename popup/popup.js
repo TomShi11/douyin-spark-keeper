@@ -50,6 +50,7 @@ const EVENT_TEXT = {
 };
 
 const $ = (id) => document.getElementById(id);
+let runRequestPending = false;
 
 function fmtTime(ts) {
   const d = new Date(ts);
@@ -64,10 +65,18 @@ function fmtDateTime(ts) {
 
 function send(type, payload = {}) {
   return new Promise((resolve) => {
-    chrome.runtime.sendMessage({ type, ...payload }, (resp) => {
-      void chrome.runtime.lastError;
-      resolve(resp || {});
-    });
+    try {
+      chrome.runtime.sendMessage({ type, ...payload }, (resp) => {
+        const error = chrome.runtime.lastError;
+        if (error) {
+          resolve({ ok: false, error: error.message || '无法连接扩展后台' });
+          return;
+        }
+        resolve(resp || { ok: false, error: '后台没有返回响应' });
+      });
+    } catch (error) {
+      resolve({ ok: false, error: error && error.message ? error.message : '无法连接扩展后台' });
+    }
   });
 }
 
@@ -137,8 +146,8 @@ function describeDashboard(state, today, busy, config) {
   if (busy) {
     return {
       icon: '⚡',
-      headline: '正在自动续火花…',
-      subline: '正在执行私信扫描与发送流程',
+      headline: '正在检查火花会话…',
+      subline: '正在读取聊天记录并确认今日发送状态',
       statusText: '正在执行…',
       statusCls: 'ok'
     };
@@ -207,6 +216,13 @@ async function refresh() {
   if (!data || !data.state) {
     if ($('todayHeadline')) $('todayHeadline').textContent = '无法读取后台状态';
     if ($('todayStatus')) $('todayStatus').textContent = '无法读取后台状态';
+    const runBtn = $('runNow');
+    if (runBtn && !runRequestPending) {
+      runBtn.disabled = false;
+      runBtn.classList.remove('loading');
+      const textEl = runBtn.querySelector('.btn-text');
+      if (textEl) textEl.textContent = '立即执行一次';
+    }
     return;
   }
   const { config, state, logs, busy, today } = data;
@@ -248,12 +264,12 @@ async function refresh() {
   // 运行按钮
   const runBtn = $('runNow');
   if (runBtn) {
-    runBtn.disabled = Boolean(busy);
+    runBtn.disabled = Boolean(busy) || runRequestPending;
     const textEl = runBtn.querySelector('.btn-text');
-    if (busy) {
+    if (busy || runRequestPending) {
       runBtn.classList.add('loading');
-      if (textEl) textEl.textContent = '执行中…';
-      else runBtn.textContent = '执行中…';
+      if (textEl) textEl.textContent = busy ? '执行中…' : '正在启动…';
+      else runBtn.textContent = busy ? '执行中…' : '正在启动…';
     } else {
       runBtn.classList.remove('loading');
       if (textEl) textEl.textContent = '立即执行一次';
@@ -265,14 +281,50 @@ async function refresh() {
 }
 
 const runNowBtn = $('runNow');
+function setRunFeedback(message, kind = '') {
+  const feedback = $('runFeedback');
+  if (!feedback) return;
+  feedback.textContent = message;
+  feedback.className = 'run-feedback' + (kind ? ' ' + kind : '');
+  feedback.hidden = !message;
+}
+
+function wait(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 if (runNowBtn) {
   runNowBtn.addEventListener('click', async () => {
-    runNowBtn.disabled = true;
-    runNowBtn.classList.add('loading');
-    const textEl = runNowBtn.querySelector('.btn-text');
-    if (textEl) textEl.textContent = '启动中…';
-    await send(MSG.RUN_NOW);
-    setTimeout(refresh, 600);
+    if (runRequestPending || runNowBtn.disabled) return;
+    runRequestPending = true;
+    setRunFeedback('正在连接后台并启动抖音私信…');
+    await refresh();
+
+    const requestedAt = Date.now();
+    const response = await send(MSG.MANUAL_RUN);
+    if (!response.ok) {
+      runRequestPending = false;
+      setRunFeedback(response.error || '启动失败，请稍后重试。', 'error');
+      await refresh();
+      return;
+    }
+
+    setRunFeedback('后台已接收，正在准备执行…', 'success');
+    for (let attempt = 0; attempt < 24; attempt += 1) {
+      await wait(250);
+      const status = await send(MSG.GET_STATE);
+      if (status.busy || Number(status.state && status.state.lastRunAt) >= requestedAt) {
+        runRequestPending = false;
+        await refresh();
+        setRunFeedback(status.busy ? '已启动，正在打开抖音私信…' : '本次执行已结束，请查看下方日志。', status.busy ? 'success' : '');
+        return;
+      }
+      if (status.error) break;
+    }
+
+    runRequestPending = false;
+    setRunFeedback('未能确认后台已启动，请检查扩展状态后重试。', 'error');
+    await refresh();
   });
 }
 
@@ -289,8 +341,17 @@ if (openOptionsBtn) {
 
 const openChatBtn = $('openChat');
 if (openChatBtn) {
-  openChatBtn.addEventListener('click', () => {
-    chrome.tabs.create({ url: 'https://www.douyin.com/chat?isPopup=1' });
+  openChatBtn.addEventListener('click', async () => {
+    let targetUrl = 'https://www.douyin.com/chat?isPopup=1';
+    try {
+      const resp = await send(MSG.GET_STATE);
+      if (resp && resp.state && resp.state.lastGoodUrl) {
+        targetUrl = resp.state.lastGoodUrl;
+      } else if (resp && resp.config && resp.config.chatUrl) {
+        targetUrl = resp.config.chatUrl;
+      }
+    } catch (err) {}
+    chrome.tabs.create({ url: targetUrl });
   });
 }
 

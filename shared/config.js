@@ -30,7 +30,7 @@ export const RETRY_PERIOD_MINUTES = 30;
 export const MAX_RETRY_PER_DAY = 3;
 
 // 后台等待内容脚本 READY 握手的最长时间（毫秒）
-export const HANDSHAKE_TIMEOUT_MS = 45000;
+export const HANDSHAKE_TIMEOUT_MS = 25000;
 // 单次任务总时长保护（毫秒）
 export const SESSION_TIMEOUT_MS = 15 * 60 * 1000;
 // 单个框架探测的响应超时（毫秒）

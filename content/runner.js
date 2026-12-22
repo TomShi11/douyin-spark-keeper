@@ -561,6 +561,10 @@
     } catch (err) {}
 
     const prevList = currentChatList(selectors);
+    const prevMsgs = prevList ? S.findMessages(prevList, selectors) : [];
+    const prevFirst = prevMsgs.length > 0 ? (prevMsgs[0].innerHTML || '') : '';
+    const prevLast = prevMsgs.length > 0 ? (prevMsgs[prevMsgs.length - 1].innerHTML || '') : '';
+    const prevCount = prevMsgs.length;
     U.humanClick(itemEl);
 
     // 等待会话切换生效并确认目标身份
@@ -600,14 +604,26 @@
     }
 
     // 确认目标本人后，等待消息区就绪（DOM 替换或消息出现）
+    // 确认目标本人后，等待消息区就绪（DOM 替换或消息已变动）
     await U.waitFor(
       () => {
         const now = currentChatList(selectors);
         if (!now) return null;
         if (!prevList) return true;
-        return now !== prevList || !prevList.isConnected || S.findMessages(now, selectors).length > 0 ? true : null;
+        // 如果容器已经被替换或旧容器已脱离文档，说明已重建
+        if (now !== prevList || !prevList.isConnected) return true;
+        const nowMsgs = S.findMessages(now, selectors);
+        // 如果旧会话本身没有消息，当前就绪即可
+        if (prevCount === 0) return true;
+        // 如果容器被复用，检查消息是否已经发生变化（数量或首尾内容不同）
+        const nowFirst = nowMsgs.length > 0 ? (nowMsgs[0].innerHTML || '') : '';
+        const nowLast = nowMsgs.length > 0 ? (nowMsgs[nowMsgs.length - 1].innerHTML || '') : '';
+        if (nowMsgs.length !== prevCount || nowFirst !== prevFirst || nowLast !== prevLast) {
+          return true;
+        }
+        return null;
       },
-      2500,
+      2000,
       100
     );
     await U.sleep(250);
@@ -722,8 +738,17 @@
       let consecutiveFailures = 0;
       let aborted = null;
       // 预扫描看到、但还没轮到的人
+      const targetIdOf = (t) => {
+        const av = (t.key && t.key.avatar) || '';
+        return av ? (av + '_' + t.nickname) : ('nick:' + t.nickname);
+      };
+      // 预扫描看到、但还没轮到的人
       const remainingExpected = () =>
-        scannedSpark.filter((t) => t.key && t.key.avatar && !processed.has(t.key.avatar)).map((t) => t.nickname);
+        scannedSpark.filter((t) => {
+          const tid = targetIdOf(t);
+          const av = t.key && t.key.avatar;
+          return !processed.has(tid) && (!av || !processed.has(av));
+        }).map((t) => t.nickname);
 
       let sweep = 1;
 
@@ -736,21 +761,25 @@
         const live = S.findConversationList(document, selectors) || listEl;
         for (const el of S.findConversationItems(live, selectors)) {
           const key = S.conversationKey(el, selectors);
-          if (!key || !key.avatar || processed.has(key.avatar)) continue;
           const nickname = S.extractNickname(el, selectors);
           if (!nickname) continue;
+          const tid = (key && key.avatar ? `${key.avatar}_${nickname}` : `nick:${nickname}`);
+          const avKey = (key && key.avatar) || null;
+          if (processed.has(tid) || (avKey && processed.has(avKey))) continue;
           if (S.matchesList(nickname, blacklist)) {       // 黑名单优先
-            processed.add(key.avatar);
+            processed.add(tid);
+            if (avKey) processed.add(avKey);
             continue;
           }
           const spark = S.detectSpark(el, selectors);
           const wanted = spark.hasSpark || S.matchesList(nickname, whitelist);
           if (!wanted) {
-            processed.add(key.avatar);                    // 没火花，记下来不再看
+            processed.add(tid);
+            if (avKey) processed.add(avKey);             // 没火花，记下来不再看
             continue;
           }
 
-          return { el, target: { nickname, key, days: spark.days, rekindle: spark.rekindle } };
+          return { el, target: { nickname, key, days: spark.days, rekindle: spark.rekindle, id: tid, avKey } };
         }
         return null;
       };
@@ -806,7 +835,9 @@
           break; // 真的到底了
         }
 
-        processed.add(pick.target.key.avatar); // 无论结果如何都不再重复处理
+        processed.add(pick.target.id || pick.target.nickname);
+        if (pick.target.avKey) processed.add(pick.target.avKey);
+        if (pick.target.key && pick.target.key.avatar) processed.add(pick.target.key.avatar);
 
         const result = await openAndSend(pick.el, pick.target, selectors, log, config);
         if (result.status === 'captcha') {

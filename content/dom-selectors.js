@@ -156,10 +156,10 @@
        * 只有跨天才会带「昨天/前天/M月D日」前缀。所以不带日期前缀的纯时刻 = 今天。
        * 漏了这条就会把当天早上发的消息当成历史消息，于是重复发送。
        */
-      todayClockPattern: '^([01]?\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$',
-      // 明确属于过去的前缀（出现这些就不是今天）
-      pastPrefixPattern: '^(昨天|前天|\\d{1,2}[-/月]\\d{1,2}|\\d{4}[-/年])',
-      maxLen: 20
+      todayClockPattern: '^(?:(上午|下午|中午|晚上|凌晨)\\s*)?([01]?\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$',
+      // 明确属于过去的前缀（出现这些且非今日日期就不是今天）
+      pastPrefixPattern: '^(昨天|前天|\\d{1,4}[-/年]\\d{1,2}(?:[-/月]\\d{1,2})?|\\d{1,2}月\\d{1,2}日?)',
+      maxLen: 30
     },
     // 消息输入框。真实结构：.messageEditorinputArea（editor-kit 富文本，非普通 contenteditable）
     messageInput: {
@@ -955,7 +955,7 @@
     const list = Array.from(messages || []);
     if (list.length < 2) return list;
 
-    // 优先用几何位置：视觉上越靠上越旧
+    // 优先用几何位置：视觉上越靠上越旧（在有真实布局时）
     try {
       const doc = list[0].ownerDocument;
       if (documentHasLayout(doc)) {
@@ -971,24 +971,63 @@
       /* ignore */
     }
 
-    // 退而用 data-index：倒序列表里 index 越大越旧
-    const indexed = list.map((el) => {
+    // 退而用 data-index 深度提取（倒序列表里 index 越大越旧）
+    const findIdx = (el) => {
+      if (!el) return null;
+      if (typeof el.closest === 'function') {
+        const host = el.closest('[data-index]');
+        if (host) {
+          const v = host.getAttribute('data-index');
+          if (v !== null && v !== '') {
+            const n = Number(v);
+            if (Number.isFinite(n)) return n;
+          }
+        }
+      }
       let node = el;
-      let idx = null;
-      for (let d = 0; node && d < 4; d += 1) {
+      for (let d = 0; node && d < 8; d += 1) {
         if (node.getAttribute && node.getAttribute('data-index') !== null) {
-          idx = Number(node.getAttribute('data-index'));
-          break;
+          const n = Number(node.getAttribute('data-index'));
+          if (Number.isFinite(n)) return n;
         }
         node = node.parentElement;
       }
-      return { el, idx };
-    });
-    if (indexed.every((x) => Number.isFinite(x.idx))) {
-      const ascending = indexed[0].idx < indexed[indexed.length - 1].idx;
-      // index 随 DOM 递增说明是倒序渲染（0 = 最新），需要反过来
-      if (ascending) return indexed.slice().sort((a, b) => b.idx - a.idx).map((x) => x.el);
-      return indexed.slice().sort((a, b) => a.idx - b.idx).map((x) => x.el);
+      return null;
+    };
+
+    const indexed = list.map((el, domIdx) => ({ el, domIdx, idx: findIdx(el) }));
+    const withIdx = indexed.filter((x) => x.idx !== null);
+    if (withIdx.length >= 2) {
+      const first = withIdx[0];
+      const last = withIdx[withIdx.length - 1];
+      const ascending = first.idx < last.idx;
+      // index 随 DOM 递增说明是倒序渲染（0 = 最新在最前），需要反过来从大到小（旧 -> 新）
+      if (ascending) {
+        return indexed.slice().sort((a, b) => {
+          if (a.idx !== null && b.idx !== null) return b.idx - a.idx;
+          if (a.idx !== null) return -1;
+          if (b.idx !== null) return 1;
+          return b.domIdx - a.domIdx;
+        }).map((x) => x.el);
+      }
+      return indexed.slice().sort((a, b) => {
+        if (a.idx !== null && b.idx !== null) return a.idx - b.idx;
+        return a.domIdx - b.domIdx;
+      }).map((x) => x.el);
+    }
+
+    // 检查是否有 rotate(180deg) 样式特征（抖音倒序虚拟列表标志）
+    const hasRotate = (el) => {
+      let node = el;
+      for (let d = 0; node && d < 8; d += 1) {
+        const style = (node.getAttribute && node.getAttribute('style')) || '';
+        if (style.includes('rotate(180deg)')) return true;
+        node = node.parentElement;
+      }
+      return false;
+    };
+    if (hasRotate(list[0])) {
+      return list.slice().reverse();
     }
 
     return list;
@@ -1066,7 +1105,7 @@
   /**
    * 把「刚刚 / N分钟前 / N小时前」换算成「距今多少分钟」，无法解析返回 null。
    */
-  const CLOCK_HM_RE = /^(\d{1,2}):(\d{2})/;
+  const CLOCK_HM_RE = /^(?:(上午|下午|中午|晚上|凌晨)\s*)?([01]?\d|2[0-3]):([0-5]\d)(?::[0-5]\d)?$/;
   const GANGGANG_RE = /^刚刚$/;
   const REL_MIN_RE = /^(\d{1,3})\s*(分钟|小时)前$/;
 
@@ -1085,16 +1124,31 @@
   function isTodayDivider(el, selectors, now) {
     const sel = (selectors && selectors.todayDivider) || DEFAULT_SELECTORS.todayDivider;
     const t = text(el);
-    if (!t || t.length > (sel.maxLen || 20)) return false;
+    if (!t || t.length > (sel.maxLen || 30)) return false;
     if (matchesAnyKeyword(t, sel.keywords || [])) return true;
 
-    // 先排除明确属于过去的（带「昨天/前天/M月D日」等前缀）
+    const d = now instanceof Date ? now : new Date();
+
+    // 优先：包含今天的具体日期（例如「10月12日」「10-12 09:00」）属于今天
+    const m = d.getMonth() + 1;
+    const day = d.getDate();
+    const todayPatterns = [
+      `${m}月${day}日`,
+      `${m}-${day}`,
+      `${m}/${day}`,
+      `${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+      `${String(m).padStart(2, '0')}/${String(day).padStart(2, '0')}`,
+      `${d.getFullYear()}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
+      `${d.getFullYear()}/${String(m).padStart(2, '0')}/${String(day).padStart(2, '0')}`,
+      `${d.getFullYear()}年${m}月${day}日`
+    ];
+    if (todayPatterns.some((p) => t.includes(p))) return true;
+
+    // 排除明确属于过去的（带「昨天/前天/非今日的M月D日」等前缀）
     const pastRe = (sel && sel._compiledPastPrefix) ||
       (selectors && selectors._compiled && selectors._compiled.todayDivider && selectors._compiled.todayDivider.pastPrefix) ||
       (sel.pastPrefixPattern ? new RegExp(sel.pastPrefixPattern) : DEFAULT_COMPILED.todayDivider.pastPrefix);
     if (pastRe.test(t)) return false;
-
-    const d = now instanceof Date ? now : new Date();
 
     /*
      * 相对时间「刚刚 / N分钟前 / N小时前」必须换算后确认仍落在今天。
@@ -1110,32 +1164,31 @@
       if (mins === null) return true;
       return sameLocalDay(new Date(d.getTime() - mins * 60000), d);
     }
+
     /*
-     * 纯时刻 09:33 / 13:10 也是今天。
+     * 纯时刻 09:33 / 13:10 / 上午 09:30 / 下午 02:15 也是今天。
      * 抖音超过几小时就不再显示「N小时前」，改显示时刻；跨天则一定带日期前缀。
-     * 上面已排除过带前缀的情况，所以走到这里的纯时刻必然是今天。
+     * 上面已排除过带过去前缀的情况，走到这里的纯时刻在当前日历日内。
      */
     const clockRe = (sel && sel._compiledTodayClock) ||
       (selectors && selectors._compiled && selectors._compiled.todayDivider && selectors._compiled.todayDivider.todayClock) ||
       (sel.todayClockPattern ? new RegExp(sel.todayClockPattern) : DEFAULT_COMPILED.todayDivider.todayClock);
 
-    if (clockRe.test(t)) {
+    if (clockRe.test(t) || CLOCK_HM_RE.test(t)) {
       const cm = CLOCK_HM_RE.exec(t);
       if (!cm) return true;
-      const stampMin = Number(cm[1]) * 60 + Number(cm[2]);
+      const ampm = cm[1];
+      let h = Number(cm[2]);
+      const min = Number(cm[3]);
+      if ((ampm === '下午' || ampm === '晚上') && h < 12) h += 12;
+      else if ((ampm === '凌晨' || ampm === '上午') && h === 12) h = 0;
+      const stampMin = h * 60 + min;
       const nowMin = d.getHours() * 60 + d.getMinutes();
-      // 时刻晚于当前时刻 => 只可能是昨天的消息（刚过午夜时抖音仍可能不带「昨天」前缀）
-      return stampMin <= nowMin + 2;
+      // 时刻晚于当前时刻 => 只可能是昨天的消息（允许 5 分钟网络/本地时钟微漂移）
+      return stampMin <= nowMin + 5;
     }
-    const m = d.getMonth() + 1;
-    const day = d.getDate();
-    const patterns = [
-      `${m}月${day}日`,
-      `${m}-${day}`,
-      `${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`,
-      `${d.getFullYear()}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`
-    ];
-    return patterns.some((p) => t.includes(p));
+
+    return false;
   }
 
   /**
@@ -1275,6 +1328,30 @@
      * 只能是今天发的 —— 判定为已发，避免重复打扰。
      * 宁可漏发也不重复：这是本项目一贯的取向。
      */
+    /*
+     * 整个会话真正一条时间戳都没有（抖音只在间隔较大时才插时间戳，短会话很常见）。
+     * 这种情况下，先检查会话列表左侧条目上的时间（timeStr，如「昨天」「前天」「M月D日」）。
+     * 若左侧已明确显示为过去时间，则会话最新消息属于过去，绝不能误判为今天已发；
+     * 只有左侧为今日（刚刚/N小时前/HH:MM）或无法获取时，才兜底判定为已发（宁可漏发也不重复）。
+     */
+    let activeTime = null;
+    try {
+      const scope = chatListEl.ownerDocument || (typeof document !== 'undefined' ? document : null);
+      if (scope) {
+        const active = findActiveConversation(scope, selectors);
+        if (active) {
+          const tNode = active.querySelector('[class*="timeStr"], [class*="time"], [class*="Time"]');
+          if (tNode) activeTime = text(tNode);
+        }
+      }
+    } catch (err) {}
+
+    if (activeTime && (/^(昨天|前天)/.test(activeTime) || /^(\d{1,4}[-/年]\d{1,2}|\d{1,2}月\d{1,2}日?)/.test(activeTime))) {
+      result.sentToday = false;
+      result.reason = 'active_item_past_time';
+      return result;
+    }
+
     if (messages.some((m) => isOwnMessage(m, selectors))) {
       result.sentToday = true;
       result.reason = 'no_stamp_own_message';

@@ -283,7 +283,15 @@ async function runOnce(trigger, force = false) {
    * 本地记录只用来做统计展示（徽标数、设置页清单）。
    */
   const config = await getConfig();
+  const state = await getState();
   const urls = chatUrlCandidates(config);
+  if (state && state.lastGoodUrl && urls.includes(state.lastGoodUrl)) {
+    const idx = urls.indexOf(state.lastGoodUrl);
+    if (idx > 0) {
+      urls.splice(idx, 1);
+      urls.unshift(state.lastGoodUrl);
+    }
+  }
   let tabId = null;
 
   try {

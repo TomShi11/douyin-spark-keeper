@@ -6,9 +6,9 @@
 
 后台静默调度 · 虚拟列表自适应 · 聊天记录幂等校验 · 零重复打扰
 
-[![版本](https://img.shields.io/badge/version-2.0.0-fe2c55)](https://github.com/TomShi11/douyin-spark-keeper/releases/latest)
+[![版本](https://img.shields.io/badge/version-2.0.2-fe2c55)](https://github.com/TomShi11/douyin-spark-keeper/releases/latest)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285f4)](https://developer.chrome.com/docs/extensions/mv3/intro/)
-[![测试覆盖](https://img.shields.io/badge/tests-231%20passed-12a150)](#自动化测试)
+[![测试覆盖](https://img.shields.io/badge/tests-237%20passed-12a150)](#自动化测试)
 [![License](https://img.shields.io/badge/license-MIT-666)](LICENSE)
 
 [**⬇️ 下载安装**](https://huohua.11s.space) · [安装指南](#安装指南) · [核心架构](#核心架构) · [常见问题](#常见问题)
@@ -121,7 +121,7 @@
 ```bash
 cd work
 npm install jsdom --no-save
-node --test "tests/*.test.mjs"    # 全量执行 231 项测试
+node --test "tests/*.test.mjs"    # 全量执行 237 项测试
 ```
 
 ---
