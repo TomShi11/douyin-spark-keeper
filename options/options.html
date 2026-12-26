@@ -3,317 +3,376 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>抖音续火花助手 · 设置控制台</title>
+    <title>抖音续火花助手 · 偏好设置</title>
     <link rel="stylesheet" href="options.css" />
   </head>
   <body>
-    <!-- 顶部品牌导航栏 -->
-    <header class="hero-header">
-      <div class="header-container">
-        <div class="hero-brand">
-          <div class="hero-badge">🔥</div>
-          <div class="hero-text">
-            <div class="hero-title-row">
-              <h1 class="hero-title">抖音续火花助手</h1>
-              <span class="version-capsule">v2.0.2</span>
-            </div>
-            <p class="hero-desc">每日检查火花会话，依据聊天记录避免重复发送</p>
+    <div class="app-shell">
+      <!-- 左侧边栏 (Apple Split View Sidebar) -->
+      <aside class="sidebar" aria-label="设置导航">
+        <div class="sidebar-brand">
+          <div class="brand-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3c.5 3.6-2.5 5.4-2.5 8.5a2.5 2.5 0 0 0 5 0c0-1.2-.5-2.2-1-3 2.5 1.3 4.5 4 4.5 7A6 6 0 0 1 6 15.5c0-4.2 3.2-7.5 6-12.5Z" />
+            </svg>
+          </div>
+          <div class="brand-meta">
+            <h1 class="brand-name">抖音续火花助手</h1>
+            <span class="version-capsule">版本 2.0.3</span>
           </div>
         </div>
-        <div class="header-links">
-          <a href="https://huohua.11s.space" target="_blank" rel="noreferrer" class="header-link" title="访问官网发布页">
-            <span class="link-icon">🌐</span>
-            <span>官网</span>
+
+        <nav class="sidebar-nav">
+          <a href="#sec-general" class="nav-item active" data-section="sec-general">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+                <circle cx="9" cy="7" r="2.2" fill="currentColor" />
+                <circle cx="15" cy="17" r="2.2" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="nav-label">常规</span>
           </a>
-          <a href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noreferrer" class="header-link" title="查看 GitHub 开源仓库">
-            <span class="link-icon">⭐</span>
-            <span>GitHub</span>
+
+          <a href="#sec-targets" class="nav-item" data-section="sec-targets">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span class="nav-label">目标名单</span>
           </a>
+
+          <a href="#sec-pace" class="nav-item" data-section="sec-pace">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" />
+              </svg>
+            </span>
+            <span class="nav-label">发送节奏</span>
+          </a>
+
+          <a href="#sec-diagnostics" class="nav-item" data-section="sec-diagnostics">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </span>
+            <span class="nav-label">记录与诊断</span>
+          </a>
+
+          <a href="#sec-expert" class="nav-item" data-section="sec-expert">
+            <span class="nav-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+              </svg>
+            </span>
+            <span class="nav-label">高级</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-footer">
+          <p class="privacy-note">配置与日志仅存储于本地浏览器</p>
+          <div class="sidebar-links">
+            <a href="https://huohua.11s.space" target="_blank" rel="noreferrer" class="sidebar-link" title="访问官网发布页">
+              <span>官网</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+            <a href="https://github.com/TomShi11/douyin-spark-keeper" target="_blank" rel="noreferrer" class="sidebar-link" title="查看 GitHub 开源仓库">
+              <span>GitHub</span>
+              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
+            </a>
+          </div>
         </div>
-      </div>
-    </header>
+      </aside>
 
-    <!-- 吸顶快速锚点导航条 -->
-    <nav class="sticky-nav">
-      <div class="nav-container">
-        <a href="#sec-general" class="nav-item active">常规设置</a>
-        <a href="#sec-targets" class="nav-item">目标名单</a>
-        <a href="#sec-pace" class="nav-item">发送节奏</a>
-        <a href="#sec-diagnostics" class="nav-item">记录诊断</a>
-        <a href="#sec-expert" class="nav-item">专家模式</a>
-      </div>
-    </nav>
+      <!-- 右侧主内容区 -->
+      <div class="content-pane">
+        <!-- 顶部主操作工具栏 (遵循 HIG：核心控件置于顶部而非窗口底部) -->
+        <header class="top-toolbar">
+          <div class="toolbar-inner">
+            <div class="toolbar-status">
+              <span id="dirtyIndicator" class="dirty-indicator" title="当前表单有未保存的改动" hidden>
+                <span class="dirty-dot" aria-hidden="true"></span>
+                <span class="dirty-text">未保存改动</span>
+              </span>
+              <span id="status" class="status-msg" role="status" aria-live="polite"></span>
+            </div>
 
-    <!-- 主体设置表单区域 -->
-    <main class="page-container">
-      <!-- 1. 常规设置 -->
-      <div id="sec-general" class="section-anchor"></div>
-      <section class="settings-group">
-        <div class="group-title-row">
-          <h2 class="group-title">常规设置</h2>
-          <span class="group-desc">核心开关与发送基础配置</span>
-        </div>
-
-        <!-- 自动执行开关卡片 -->
-        <div class="card toggle-card">
-          <div class="toggle-content">
-            <div class="card-icon">⚡</div>
-            <div class="card-info">
-              <div class="card-title">启用每日自动执行</div>
-              <div class="card-subtitle">每天定时唤醒后台标签页自动扫描并向带火花好友发送问候，免去遗忘烦恼</div>
+            <div class="toolbar-actions">
+              <button id="clearLogs" class="ghost-btn action-btn" type="button">清空日志</button>
+              <button id="reset" class="secondary-btn action-btn" type="button">恢复默认</button>
+              <button id="save" class="primary-btn action-btn save-btn" type="button">
+                <span class="btn-text">保存设置</span>
+              </button>
             </div>
           </div>
-          <label class="toggle-switch">
-            <input type="checkbox" id="autoRunEnabled" />
-            <span class="toggle-track"></span>
-          </label>
-        </div>
+        </header>
 
-        <!-- 聊天页地址卡片 -->
-        <div class="card">
-          <div class="field-header">
-            <div class="field-info">
-              <div class="field-title">聊天页地址</div>
-              <p class="hint">
-                扩展自动打开私信的入口。首选弹窗极简版（加载更快、干扰更少）。必须属于 <code>https://www.douyin.com</code> 域名。
-              </p>
+        <main class="page-container">
+          <!-- 1. 常规设置 -->
+          <section id="sec-general" class="settings-group">
+            <div class="group-header">
+              <h2 class="group-title">常规</h2>
+              <p class="group-desc">每日检查火花会话，依据聊天记录避免重复发送</p>
             </div>
-          </div>
-          <div class="input-wrap">
-            <input type="text" id="chatUrl" class="wide input-control" placeholder="https://www.douyin.com/chat?isPopup=1" />
-          </div>
-          <div class="preset-row">
-            <span class="preset-label">快捷预设：</span>
-            <button type="button" class="preset-tag" data-url="https://www.douyin.com/chat?isPopup=1">/chat?isPopup=1 (推荐)</button>
-            <button type="button" class="preset-tag" data-url="https://www.douyin.com/chat">/chat (标准)</button>
-            <button type="button" class="preset-tag" data-url="https://www.douyin.com/im">/im (经典)</button>
-          </div>
-        </div>
 
-        <!-- 发送内容卡片 -->
-        <div class="card">
-          <div class="field-header">
-            <div class="field-info">
-              <div class="field-title">每次发送内容</div>
-              <p class="hint">
-                默认发送火焰 Emoji <code>🔥</code>。可改为自定义文字（如「在吗」、「早」等），最长 40 字。
-              </p>
-            </div>
-          </div>
-          <div class="input-wrap spark-input-wrap">
-            <input type="text" id="sparkText" class="wide input-control spark-input" placeholder="🔥" maxlength="40" />
-            <div class="quick-emojis">
-              <button type="button" class="quick-emoji-btn" data-emoji="🔥">🔥</button>
-              <button type="button" class="quick-emoji-btn" data-emoji="✨">✨</button>
-              <button type="button" class="quick-emoji-btn" data-emoji="👋">👋</button>
-              <button type="button" class="quick-emoji-btn" data-emoji="☀️">☀️</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. 目标名单 -->
-      <div id="sec-targets" class="section-anchor"></div>
-      <section class="settings-group">
-        <div class="group-title-row">
-          <h2 class="group-title">目标名单</h2>
-          <span class="group-desc">白名单与黑名单规则（黑名单优先于白名单与火花识别）</span>
-        </div>
-
-        <div class="card">
-          <p class="hint">默认自动识别带火花标记的会话。名单每行输入一个昵称，支持包含匹配（如输入「小明」可匹配「张小明」）。</p>
-          <div class="grid">
-            <div class="list-column">
-              <div class="list-col-header">
-                <label for="whitelist" class="list-label">
-                  <span class="col-dot ok-dot"></span>
-                  <span>白名单（即使没识别到火花也发送）</span>
+            <div class="grouped-card">
+              <!-- 自动执行开关行 -->
+              <div class="form-row row-inline">
+                <div class="row-copy">
+                  <label for="autoRunEnabled" class="row-title">启用每日自动执行</label>
+                  <p class="row-subtitle">浏览器启动后后台静默打开私信并向带火花好友发送问候</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="autoRunEnabled" />
+                  <span class="toggle-track"></span>
                 </label>
-                <span id="whitelistCount" class="counter-badge">0 人</span>
               </div>
-              <textarea id="whitelist" class="textarea-control" rows="8" placeholder="张三&#10;李四"></textarea>
+
+              <!-- 聊天页地址行 -->
+              <div class="form-row row-stack">
+                <div class="row-copy">
+                  <label for="chatUrl" class="row-title">聊天页地址</label>
+                  <p class="row-subtitle">
+                    自动打开私信的入口，首选弹窗极简版（加载更快）。需属于 <code>https://www.douyin.com</code> 域名。
+                  </p>
+                </div>
+                <div class="row-control">
+                  <input type="text" id="chatUrl" class="wide input-control" placeholder="https://www.douyin.com/chat?isPopup=1" />
+                  <div class="preset-row">
+                    <span class="preset-label">预设</span>
+                    <button type="button" class="preset-tag" data-url="https://www.douyin.com/chat?isPopup=1">/chat?isPopup=1（推荐）</button>
+                    <button type="button" class="preset-tag" data-url="https://www.douyin.com/chat">/chat（标准）</button>
+                    <button type="button" class="preset-tag" data-url="https://www.douyin.com/im">/im（经典）</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 每次发送内容行 -->
+              <div class="form-row row-stack">
+                <div class="row-copy">
+                  <label for="sparkText" class="row-title">每次发送内容</label>
+                  <p class="row-subtitle">
+                    默认发送火焰表情 <code>🔥</code>，可自定义文字或 Emoji，最长 40 字。
+                  </p>
+                </div>
+                <div class="row-control spark-input-wrap">
+                  <input type="text" id="sparkText" class="wide input-control spark-input" placeholder="🔥" maxlength="40" />
+                  <div class="quick-emojis" aria-label="快捷表情">
+                    <button type="button" class="quick-emoji-btn" data-emoji="🔥" title="填入 🔥">🔥</button>
+                    <button type="button" class="quick-emoji-btn" data-emoji="✨" title="填入 ✨">✨</button>
+                    <button type="button" class="quick-emoji-btn" data-emoji="👋" title="填入 👋">👋</button>
+                    <button type="button" class="quick-emoji-btn" data-emoji="☀️" title="填入 ☀️">☀️</button>
+                  </div>
+                </div>
+              </div>
             </div>
-            <div class="list-column">
-              <div class="list-col-header">
-                <label for="blacklist" class="list-label">
-                  <span class="col-dot err-dot"></span>
-                  <span>黑名单（永不发送）</span>
+          </section>
+
+          <!-- 2. 目标名单 -->
+          <section id="sec-targets" class="settings-group">
+            <div class="group-header">
+              <h2 class="group-title">目标名单</h2>
+              <p class="group-desc">默认自动识别带火花标记的会话；每行一个昵称，支持包含匹配，黑名单优先级最高</p>
+            </div>
+
+            <div class="grouped-card">
+              <div class="form-row row-stack">
+                <div class="targets-grid">
+                  <div class="list-column">
+                    <div class="list-col-header">
+                      <label for="whitelist" class="list-label">
+                        <span class="col-dot ok-dot" aria-hidden="true"></span>
+                        <span>白名单</span>
+                        <span class="list-hint">无火花也发送</span>
+                      </label>
+                      <span id="whitelistCount" class="counter-badge">0 人</span>
+                    </div>
+                    <textarea id="whitelist" class="textarea-control" rows="7" placeholder="张三&#10;李四"></textarea>
+                  </div>
+
+                  <div class="list-column">
+                    <div class="list-col-header">
+                      <label for="blacklist" class="list-label">
+                        <span class="col-dot err-dot" aria-hidden="true"></span>
+                        <span>黑名单</span>
+                        <span class="list-hint">永不发送</span>
+                      </label>
+                      <span id="blacklistCount" class="counter-badge">0 人</span>
+                    </div>
+                    <textarea id="blacklist" class="textarea-control" rows="7" placeholder="工作群&#10;官方客服"></textarea>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- 3. 发送节奏 -->
+          <section id="sec-pace" class="settings-group">
+            <div class="group-header">
+              <h2 class="group-title">发送节奏</h2>
+              <p class="group-desc">控制单次处理规模与拟人化随机等待区间</p>
+            </div>
+
+            <div class="grouped-card">
+              <div class="form-row row-stack">
+                <div class="fields-grid">
+                  <div class="field-box">
+                    <label for="maxPerRun" class="box-label">单次上限</label>
+                    <div class="input-unit-wrap">
+                      <input type="number" id="maxPerRun" class="input-control box-input" min="1" max="100" />
+                      <span class="unit-text">人</span>
+                    </div>
+                    <span class="box-hint">范围 1–100，默认 50</span>
+                  </div>
+
+                  <div class="field-box">
+                    <label for="minDelayMs" class="box-label">最小发送间隔</label>
+                    <div class="input-unit-wrap">
+                      <input type="number" id="minDelayMs" class="input-control box-input" min="500" max="120000" step="500" />
+                      <span class="unit-text">ms</span>
+                    </div>
+                    <span class="box-hint">建议 ≥ 2000 ms</span>
+                  </div>
+
+                  <div class="field-box">
+                    <label for="maxDelayMs" class="box-label">最大发送间隔</label>
+                    <div class="input-unit-wrap">
+                      <input type="number" id="maxDelayMs" class="input-control box-input" min="500" max="120000" step="500" />
+                      <span class="unit-text">ms</span>
+                    </div>
+                    <span class="box-hint">建议 ≤ 5000 ms</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-row row-footnote">
+                <p class="footnote-text">
+                  每次发送会在 [最小间隔, 最大间隔] 之间随机停顿以模拟正常操作；调得过快可能触发抖音安全验证。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- 4. 记录与诊断 -->
+          <section id="sec-diagnostics" class="settings-group">
+            <div class="group-header">
+              <h2 class="group-title">记录与诊断</h2>
+              <p class="group-desc">查看今日统计清单与页面结构排查快照</p>
+            </div>
+
+            <div class="grouped-card">
+              <!-- 今天发过谁 -->
+              <div class="form-row row-stack">
+                <div class="row-copy">
+                  <div class="row-title">今日发送统计</div>
+                  <p class="row-subtitle">
+                    仅用于界面计数与徽标展示，不作为防重复依据。扩展每次均会直接读取聊天记录判断今日是否已发送，清空此处不会导致重复发送。
+                  </p>
+                </div>
+                <div class="tool-actions-row">
+                  <button id="showLedger" class="secondary-btn" type="button">
+                    <span class="btn-text">展开今日发送清单</span>
+                  </button>
+                  <button id="clearLedger" class="danger-outline-btn" type="button">
+                    <span class="btn-text">清空统计记录</span>
+                  </button>
+                </div>
+                <div id="ledgerCardView" class="ledger-card-view" hidden>
+                  <div id="ledgerList" class="ledger-badge-list"></div>
+                </div>
+                <pre id="ledger" class="code-editor-block" hidden></pre>
+              </div>
+
+              <!-- DOM 调试开关 -->
+              <div class="form-row row-inline">
+                <div class="row-copy">
+                  <label for="debugDom" class="row-title">记录 DOM 排查日志</label>
+                  <p class="row-subtitle">在执行日志中附带输入框结构与消息气泡时间戳详情（排查完成后建议关闭）</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="debugDom" />
+                  <span class="toggle-track"></span>
                 </label>
-                <span id="blacklistCount" class="counter-badge">0 人</span>
               </div>
-              <textarea id="blacklist" class="textarea-control" rows="8" placeholder="工作群&#10;官方客服"></textarea>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <!-- 3. 发送节奏 -->
-      <div id="sec-pace" class="section-anchor"></div>
-      <section class="settings-group">
-        <div class="group-title-row">
-          <h2 class="group-title">发送节奏</h2>
-          <span class="group-desc">单次并发上限与拟人化随机延迟</span>
-        </div>
-
-        <div class="card">
-          <div class="fields-grid">
-            <div class="field-box">
-              <label for="maxPerRun" class="box-label">单次最多处理人数</label>
-              <div class="input-unit-wrap">
-                <input type="number" id="maxPerRun" class="input-control box-input" min="1" max="100" />
-                <span class="unit-text">人</span>
-              </div>
-              <span class="box-hint">上限 100，默认 50</span>
-            </div>
-            <div class="field-box">
-              <label for="minDelayMs" class="box-label">最小发送间隔</label>
-              <div class="input-unit-wrap">
-                <input type="number" id="minDelayMs" class="input-control box-input" min="500" max="120000" step="500" />
-                <span class="unit-text">ms</span>
-              </div>
-              <span class="box-hint">建议 ≥ 2000 毫秒</span>
-            </div>
-            <div class="field-box">
-              <label for="maxDelayMs" class="box-label">最大发送间隔</label>
-              <div class="input-unit-wrap">
-                <input type="number" id="maxDelayMs" class="input-control box-input" min="500" max="120000" step="500" />
-                <span class="unit-text">ms</span>
-              </div>
-              <span class="box-hint">建议 ≤ 5000 毫秒</span>
-            </div>
-          </div>
-          <p class="hint pace-warning">
-            💡 发送间隔在 [最小间隔, 最大间隔] 之间随机选取，模拟真人操作。建议保持默认区间 (2000ms – 5000ms)，调得过快容易触发抖音安全验证。
-          </p>
-        </div>
-      </section>
-
-      <!-- 4. 记录诊断 -->
-      <div id="sec-diagnostics" class="section-anchor"></div>
-      <section class="settings-group">
-        <div class="group-title-row">
-          <h2 class="group-title">记录诊断</h2>
-          <span class="group-desc">今日执行清单与底层 DOM 结构分析</span>
-        </div>
-
-        <!-- 今天发过谁卡片 -->
-        <div class="card">
-          <div class="card-section-head">
-            <div>
-              <div class="field-title">今天发过谁</div>
-              <p class="hint">
-                <strong>说明：本项仅作为前端统计与徽标依据，绝非跳过逻辑的判定凭据。</strong>
-                扩展每次都会点开会话，直接根据页面中今天是否已有自己发出的真实消息决定是否发送。清空此处记录<strong>绝不会</strong>引起重复发送。
-              </p>
-            </div>
-          </div>
-          <div class="tool-actions-row">
-            <button id="showLedger" class="secondary-btn" type="button">
-              <span class="btn-icon">📋</span>
-              <span class="btn-text">展开今日发送清单</span>
-            </button>
-            <button id="clearLedger" class="danger-outline-btn" type="button">
-              <span class="btn-icon">🗑️</span>
-              <span class="btn-text">清空统计记录</span>
-            </button>
-          </div>
-          <div id="ledgerCardView" class="ledger-card-view" hidden>
-            <div id="ledgerList" class="ledger-badge-list"></div>
-          </div>
-          <pre id="ledger" class="code-editor-block" hidden></pre>
-        </div>
-
-        <!-- 诊断快照卡片 -->
-        <div class="card">
-          <div class="field-header">
-            <div class="field-info">
-              <div class="field-title">页面结构诊断信息</div>
-              <p class="hint">
-                当页面发生改版或识别受阻时，扩展会自动采集并留存最近一次执行的 DOM 选择器命中详情与容器候选快照。
-              </p>
-            </div>
-          </div>
-          <div class="card toggle-card inner-toggle-card">
-            <div class="toggle-content">
-              <div class="card-info">
-                <div class="card-title">开启 DOM 排查调试日志</div>
-                <div class="card-subtitle">将输入框结构、消息气泡时间戳等详细 DOM 特征记入日志（排查完成后建议关闭）</div>
+              <!-- 诊断快照 -->
+              <div class="form-row row-stack">
+                <div class="row-copy">
+                  <div class="row-title">上次页面结构快照</div>
+                  <p class="row-subtitle">当页面改版或识别受阻时，自动留存选择器命中详情与容器候选信息。</p>
+                </div>
+                <div class="tool-actions-row">
+                  <button id="showDiagnostics" class="secondary-btn" type="button">
+                    <span class="btn-text">查看诊断快照</span>
+                  </button>
+                  <button id="copyDiagnostics" class="secondary-btn" type="button" hidden>
+                    <span class="btn-text">复制诊断 JSON</span>
+                  </button>
+                </div>
+                <pre id="diagnostics" class="code-editor-block" hidden></pre>
               </div>
             </div>
-            <label class="toggle-switch">
-              <input type="checkbox" id="debugDom" />
-              <span class="toggle-track"></span>
-            </label>
-          </div>
-          <div class="tool-actions-row">
-            <button id="showDiagnostics" class="secondary-btn" type="button">
-              <span class="btn-icon">🔍</span>
-              <span class="btn-text">查看上次诊断快照</span>
-            </button>
-            <button id="copyDiagnostics" class="secondary-btn" type="button" hidden>
-              <span class="btn-icon">📋</span>
-              <span class="btn-text">复制诊断 JSON</span>
-            </button>
-          </div>
-          <pre id="diagnostics" class="code-editor-block" hidden></pre>
-        </div>
-      </section>
+          </section>
 
-      <!-- 5. 专家模式 -->
-      <div id="sec-expert" class="section-anchor"></div>
-      <section class="settings-group">
-        <div class="group-title-row">
-          <h2 class="group-title">专家模式</h2>
-          <span class="group-desc">在线修改 CSS 选择器与正则启发式规则（无需重新打包）</span>
-        </div>
+          <!-- 5. 高级设置 (Progressive Disclosure 渐进披露) -->
+          <section id="sec-expert" class="settings-group">
+            <div class="group-header">
+              <h2 class="group-title">高级</h2>
+              <p class="group-desc">面向抖音网页改版时的选择器在线覆写（日常使用无需修改）</p>
+            </div>
 
-        <div class="card">
-          <div class="field-title">选择器覆盖 (JSON)</div>
-          <p class="hint">
-            当抖音改版时，可在此覆写 <code>content/dom-selectors.js</code> 中的内置定义（深合并，数组整体替换，保存时自动完成单例预编译）。留空表示完全沿用内置选择器。
-          </p>
-          <div class="code-editor-wrap">
-            <textarea id="selectorOverrides" class="code-textarea" rows="8" spellcheck="false" placeholder='{ "conversationList": { "css": [".my-new-list"] } }'></textarea>
-          </div>
-          <div class="tool-actions-row">
-            <button id="showDefaults" class="secondary-btn" type="button">
-              <span class="btn-icon">📖</span>
-              <span class="btn-text">查看内置默认选择器 JSON</span>
-            </button>
-            <button id="copyDefaults" class="secondary-btn" type="button" hidden>
-              <span class="btn-icon">📋</span>
-              <span class="btn-text">复制默认 JSON</span>
-            </button>
-          </div>
-          <pre id="defaults" class="code-editor-block" hidden></pre>
-        </div>
-      </section>
-    </main>
+            <div class="grouped-card">
+              <details id="expertDisclosure" class="disclosure-panel">
+                <summary class="disclosure-summary">
+                  <div class="row-copy">
+                    <div class="row-title">选择器覆盖 (JSON)</div>
+                    <p class="row-subtitle">覆写 <code>content/dom-selectors.js</code> 内置定义，深合并且数组整体替换，留空则沿用默认</p>
+                  </div>
+                  <span class="disclosure-chevron" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="9 18 15 12 9 6" />
+                    </svg>
+                  </span>
+                </summary>
 
-    <!-- 底部浮动毛玻璃操作条 -->
-    <footer class="floating-bar">
-      <div class="floating-container">
-        <div class="floating-info">
-          <span id="dirtyIndicator" class="dirty-indicator" title="当前表单有未保存的改动" hidden>
-            <span class="dirty-dot"></span>
-            <span class="dirty-text">有未保存改动</span>
-          </span>
-          <span id="status" class="status-msg"></span>
-        </div>
-        <div class="floating-actions">
-          <button id="clearLogs" class="secondary-btn action-btn">清空日志</button>
-          <button id="reset" class="secondary-btn action-btn">恢复默认</button>
-          <button id="save" class="primary-btn action-btn save-btn">
-            <span class="btn-icon">💾</span>
-            <span class="btn-text">保存设置</span>
-          </button>
-        </div>
+                <div class="disclosure-body">
+                  <div class="code-editor-wrap">
+                    <textarea id="selectorOverrides" class="code-textarea" rows="8" spellcheck="false" placeholder='{ "conversationList": { "css": [".my-new-list"] } }'></textarea>
+                  </div>
+                  <div class="tool-actions-row">
+                    <button id="showDefaults" class="secondary-btn" type="button">
+                      <span class="btn-text">查看内置默认选择器</span>
+                    </button>
+                    <button id="copyDefaults" class="secondary-btn" type="button" hidden>
+                      <span class="btn-text">复制默认 JSON</span>
+                    </button>
+                  </div>
+                  <pre id="defaults" class="code-editor-block" hidden></pre>
+                </div>
+              </details>
+            </div>
+          </section>
+        </main>
       </div>
-    </footer>
+    </div>
 
-    <!-- 优雅 Toast 浮层 -->
+    <!-- 轻提示浮层 -->
     <div id="toast" class="toast-popup" hidden aria-live="polite">
-      <span id="toastIcon" class="toast-icon">✓</span>
+      <span id="toastIcon" class="toast-icon" aria-hidden="true">✓</span>
       <span id="toastMsg" class="toast-msg"></span>
     </div>
 

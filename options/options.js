@@ -24,7 +24,7 @@ function showToast(text, type = 'ok') {
 
   clearTimeout(toastTimer);
   msg.textContent = text;
-  if (icon) icon.textContent = type === 'ok' ? '✓' : '⚠️';
+  if (icon) icon.textContent = type === 'ok' ? '✓' : '!';
   toast.className = 'toast-popup toast-' + type + ' show';
   toast.hidden = false;
 
@@ -122,7 +122,14 @@ function fillForm(config) {
   $('maxPerRun').value = config.maxPerRun;
   $('minDelayMs').value = config.minDelayMs;
   $('maxDelayMs').value = config.maxDelayMs;
-  $('selectorOverrides').value = config.selectorOverrides ? JSON.stringify(config.selectorOverrides, null, 2) : '';
+  const overrideText = config.selectorOverrides ? JSON.stringify(config.selectorOverrides, null, 2) : '';
+  $('selectorOverrides').value = overrideText;
+
+  // 若用户已配置自定义选择器，自动展开高级披露区块
+  const expertDisclosure = $('expertDisclosure');
+  if (expertDisclosure && overrideText) {
+    expertDisclosure.open = true;
+  }
 
   updateCounters();
   markClean();
@@ -153,10 +160,18 @@ async function save() {
   await chrome.storage.local.set({ config: next });
   fillForm(next);
   await send(MSG.CONFIG_UPDATED);
-  if (parsed.ok) setStatus('设置已成功保存', 'ok');
+  if (parsed.ok) setStatus('设置已保存', 'ok');
 }
 
 $('save').addEventListener('click', save);
+
+// 支持 Ctrl/Cmd + S 快捷保存
+window.addEventListener('keydown', (event) => {
+  if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 's') {
+    event.preventDefault();
+    save();
+  }
+});
 
 $('reset').addEventListener('click', async () => {
   const next = normalizeConfig({ ...DEFAULT_CONFIG });
@@ -174,8 +189,10 @@ $('clearLogs').addEventListener('click', async () => {
 $('showDiagnostics').addEventListener('click', async () => {
   const pre = $('diagnostics');
   const copyBtn = $('copyDiagnostics');
+  const btnText = $('showDiagnostics').querySelector('.btn-text');
   pre.hidden = !pre.hidden;
   if (copyBtn) copyBtn.hidden = pre.hidden;
+  if (btnText) btnText.textContent = pre.hidden ? '查看诊断快照' : '收起诊断快照';
   if (pre.hidden) return;
   const { state } = await chrome.storage.local.get('state');
   const diag = state && state.lastResult && state.lastResult.diagnostics;
@@ -195,7 +212,7 @@ if (copyDiagBtn) {
       const textEl = copyDiagBtn.querySelector('.btn-text');
       if (textEl) {
         const orig = textEl.textContent;
-        textEl.textContent = '✓ 已复制';
+        textEl.textContent = '已复制';
         setTimeout(() => { textEl.textContent = orig; }, 1800);
       }
     }
@@ -249,7 +266,7 @@ $('showLedger').addEventListener('click', async () => {
   const isHidden = cardView ? !cardView.hidden : !pre.hidden;
 
   if (cardView) cardView.hidden = isHidden;
-  pre.hidden = true; // 优先以现代卡片化徽章展示
+  pre.hidden = true;
   const btnText = $('showLedger').querySelector('.btn-text');
   if (btnText) {
     btnText.textContent = isHidden ? '展开今日发送清单' : '收起今日发送清单';
@@ -286,9 +303,11 @@ $('clearLedger').addEventListener('click', async () => {
 $('showDefaults').addEventListener('click', () => {
   const pre = $('defaults');
   const copyBtn = $('copyDefaults');
+  const btnText = $('showDefaults').querySelector('.btn-text');
   const api = globalThis.DSK_SELECTORS;
   pre.hidden = !pre.hidden;
   if (copyBtn) copyBtn.hidden = pre.hidden;
+  if (btnText) btnText.textContent = pre.hidden ? '查看内置默认选择器' : '收起内置默认选择器';
   if (!pre.hidden) {
     pre.textContent = api
       ? JSON.stringify(api.DEFAULT_SELECTORS, null, 2)
@@ -305,7 +324,7 @@ if (copyDefBtn) {
       const textEl = copyDefBtn.querySelector('.btn-text');
       if (textEl) {
         const orig = textEl.textContent;
-        textEl.textContent = '✓ 已复制';
+        textEl.textContent = '已复制';
         setTimeout(() => { textEl.textContent = orig; }, 1800);
       }
     }
@@ -363,13 +382,36 @@ document.querySelectorAll('.quick-emoji-btn').forEach((btn) => {
   }
 });
 
-// 快速锚点导航高亮切换
-const navLinks = document.querySelectorAll('.nav-item');
+// 侧边栏导航点击与滚动联动高亮
+const navLinks = Array.from(document.querySelectorAll('.nav-item'));
+function setActiveNav(sectionId) {
+  navLinks.forEach((link) => {
+    const isMatch = link.dataset.section === sectionId || link.getAttribute('href') === `#${sectionId}`;
+    link.classList.toggle('active', isMatch);
+  });
+}
+
 navLinks.forEach((link) => {
   link.addEventListener('click', () => {
-    navLinks.forEach((l) => l.classList.remove('active'));
-    link.classList.add('active');
+    const targetId = link.dataset.section || (link.getAttribute('href') || '').replace(/^#/, '');
+    if (targetId) setActiveNav(targetId);
   });
 });
+
+const sections = Array.from(document.querySelectorAll('.settings-group[id]'));
+if ('IntersectionObserver' in window && sections.length > 0) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (visible.length > 0) {
+        setActiveNav(visible[0].target.id);
+      }
+    },
+    { rootMargin: '-72px 0px -60% 0px', threshold: 0.05 }
+  );
+  sections.forEach((sec) => observer.observe(sec));
+}
 
 load();

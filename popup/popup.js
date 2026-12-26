@@ -49,6 +49,15 @@ const EVENT_TEXT = {
   config_updated: '设置已更新'
 };
 
+const STATUS_SVG = {
+  busy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+  err: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
+  paused: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+  idle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.6-2.5 5.4-2.5 8.5a2.5 2.5 0 0 0 5 0c0-1.2-.5-2.2-1-3 2.5 1.3 4.5 4 4.5 7A6 6 0 0 1 6 15.5c0-4.2 3.2-7.5 6-12.5Z"/></svg>'
+};
+
 const $ = (id) => document.getElementById(id);
 let runRequestPending = false;
 
@@ -65,29 +74,41 @@ function fmtDateTime(ts) {
 
 function send(type, payload = {}) {
   return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      resolve({ ok: false, error: '后台响应超时，请重新加载扩展后重试。' });
+    }, 10000);
+    const finish = (response) => {
+      clearTimeout(timer);
+      resolve(response);
+    };
     try {
-      chrome.runtime.sendMessage({ type, ...payload }, (resp) => {
+      chrome.runtime.sendMessage({ type, ...payload }, (response) => {
         const error = chrome.runtime.lastError;
         if (error) {
-          resolve({ ok: false, error: error.message || '无法连接扩展后台' });
+          finish({ ok: false, error: error.message || '无法连接扩展后台' });
           return;
         }
-        resolve(resp || { ok: false, error: '后台没有返回响应' });
+        finish(response || { ok: false, error: '后台没有返回响应' });
       });
     } catch (error) {
-      resolve({ ok: false, error: error && error.message ? error.message : '无法连接扩展后台' });
+      finish({ ok: false, error: error && error.message ? error.message : '无法连接扩展后台' });
     }
   });
 }
 
-function getEventIcon(event, level) {
-  if (level === 'error') return '❌';
-  if (level === 'warn') return '⚠️';
-  if (event === 'sent' || event === 'session_done' || event === 'run_done') return '🔥';
-  if (event === 'skipped_already_sent' || event === 'skipped_today') return '⏭️';
-  if (event === 'wrong_conversation' || event === 'no_identity' || event === 'chat_unreadable') return '⚠️';
-  if (event === 'blocked_login' || event === 'blocked_captcha' || event === 'send_failed' || event === 'run_failed' || event === 'run_error') return '❌';
-  return 'ℹ️';
+function getLogLevelClass(event, level) {
+  if (level === 'error') return 'error';
+  if (level === 'warn') return 'warn';
+  if (event === 'blocked_login' || event === 'blocked_captcha' || event === 'send_failed' || event === 'run_failed' || event === 'run_error') {
+    return 'error';
+  }
+  if (event === 'wrong_conversation' || event === 'no_identity' || event === 'chat_unreadable') {
+    return 'warn';
+  }
+  if (event === 'sent' || event === 'session_done' || event === 'run_done') {
+    return 'ok';
+  }
+  return 'info';
 }
 
 function renderLogs(logs) {
@@ -103,23 +124,20 @@ function renderLogs(logs) {
   if (!logs || logs.length === 0) {
     const li = document.createElement('li');
     li.className = 'empty';
-    const icon = document.createElement('span');
-    icon.className = 'empty-icon';
-    icon.textContent = '📋';
     const txt = document.createElement('span');
     txt.textContent = '暂无执行日志';
-    li.append(icon, txt);
+    li.append(txt);
     ul.appendChild(li);
     return;
   }
 
   for (const entry of logs.slice(0, 25)) {
     const li = document.createElement('li');
-    li.className = entry.level || 'info';
+    li.className = getLogLevelClass(entry.event, entry.level);
 
-    const icon = document.createElement('span');
-    icon.className = 'log-icon';
-    icon.textContent = getEventIcon(entry.event, entry.level);
+    const dot = document.createElement('span');
+    dot.className = 'log-dot';
+    dot.setAttribute('aria-hidden', 'true');
 
     const t = document.createElement('span');
     t.className = 't';
@@ -129,7 +147,6 @@ function renderLogs(logs) {
     m.className = 'm';
     const label = EVENT_TEXT[entry.event] || entry.event;
 
-    // 昵称单独成 span 高亮
     if (entry.nickname) {
       const who = document.createElement('span');
       who.className = 'who';
@@ -137,7 +154,7 @@ function renderLogs(logs) {
       m.appendChild(who);
     }
     m.appendChild(document.createTextNode((entry.nickname ? ' ' : '') + label + (entry.detail ? ' — ' + entry.detail : '')));
-    li.append(icon, t, m);
+    li.append(dot, t, m);
     ul.appendChild(li);
   }
 }
@@ -145,7 +162,8 @@ function renderLogs(logs) {
 function describeDashboard(state, today, busy, config) {
   if (busy) {
     return {
-      icon: '⚡',
+      iconKey: 'busy',
+      tone: 'busy',
       headline: '正在检查火花会话…',
       subline: '正在读取聊天记录并确认今日发送状态',
       statusText: '正在执行…',
@@ -155,8 +173,9 @@ function describeDashboard(state, today, busy, config) {
   if (state.lastSuccessDate === today) {
     const count = state.todaySentCount || 0;
     return {
-      icon: '🔥',
-      headline: '今日火花已全部续上',
+      iconKey: 'ok',
+      tone: 'ok',
+      headline: '今日检查已完成',
       subline: count > 0 ? `已成功向 ${count} 位好友发送火花` : '今天没有需要续火花的好友',
       statusText: `已完成，发送 ${count} 人`,
       statusCls: 'ok'
@@ -167,7 +186,8 @@ function describeDashboard(state, today, busy, config) {
     if (r.kind === 'abort') {
       const reasonText = ABORT_REASON_TEXT[r.reason] || r.detail || '需要人工处理';
       return {
-        icon: '⚠️',
+        iconKey: 'warn',
+        tone: 'warn',
         headline: '上次执行已中断',
         subline: reasonText,
         statusText: reasonText,
@@ -175,7 +195,8 @@ function describeDashboard(state, today, busy, config) {
       };
     }
     return {
-      icon: '❌',
+      iconKey: 'err',
+      tone: 'err',
       headline: '上次执行未完成',
       subline: r.detail || '等待下一次自动重试',
       statusText: '上次未完成，等待重试',
@@ -184,7 +205,8 @@ function describeDashboard(state, today, busy, config) {
   }
   if (!config.autoRunEnabled) {
     return {
-      icon: '⏸️',
+      iconKey: 'paused',
+      tone: 'neutral',
       headline: '自动续火已暂停',
       subline: '可点击下方按钮手动执行一次',
       statusText: '自动执行已关闭',
@@ -192,7 +214,8 @@ function describeDashboard(state, today, busy, config) {
     };
   }
   return {
-    icon: '✨',
+    iconKey: 'idle',
+    tone: 'idle',
     headline: '今天尚未执行',
     subline: '等待定时触发或点击下方立即执行',
     statusText: '今天尚未执行',
@@ -227,7 +250,6 @@ async function refresh() {
   }
   const { config, state, logs, busy, today } = data;
 
-  // 状态指示器
   const autoEl = $('autoState');
   if (autoEl) {
     const isAuto = Boolean(config.autoRunEnabled);
@@ -240,19 +262,19 @@ async function refresh() {
     }
   }
 
-  // 状态看板
   const info = describeDashboard(state, today, busy, config);
-  if ($('statusIcon')) $('statusIcon').textContent = info.icon;
+  const banner = $('statusBanner');
+  if (banner) banner.dataset.tone = info.tone;
+  const iconEl = $('statusIcon');
+  if (iconEl) iconEl.innerHTML = STATUS_SVG[info.iconKey] || STATUS_SVG.idle;
   if ($('todayHeadline')) $('todayHeadline').textContent = info.headline;
   if ($('todaySubline')) $('todaySubline').textContent = info.subline;
   if ($('todayStatus')) {
     $('todayStatus').textContent = info.statusText;
-    $('todayStatus').className = 'value ' + info.statusCls;
+    $('todayStatus').className = 'sr-only value ' + info.statusCls;
   }
 
-  // 数据栅格
   if ($('statTodayCount')) $('statTodayCount').textContent = String(state.todaySentCount || 0);
-
   if ($('lastRun')) $('lastRun').textContent = fmtDateTime(state.lastRunAt);
 
   const resInfo = describeResult(state.lastResult);
@@ -261,7 +283,6 @@ async function refresh() {
     $('lastResult').className = 'stat-val value ' + resInfo.cls;
   }
 
-  // 运行按钮
   const runBtn = $('runNow');
   if (runBtn) {
     runBtn.disabled = Boolean(busy) || runRequestPending;
@@ -297,8 +318,11 @@ if (runNowBtn) {
   runNowBtn.addEventListener('click', async () => {
     if (runRequestPending || runNowBtn.disabled) return;
     runRequestPending = true;
+    runNowBtn.disabled = true;
+    runNowBtn.classList.add('loading');
+    const textEl = runNowBtn.querySelector('.btn-text');
+    if (textEl) textEl.textContent = '正在启动…';
     setRunFeedback('正在连接后台并启动抖音私信…');
-    await refresh();
 
     const requestedAt = Date.now();
     const response = await send(MSG.MANUAL_RUN);

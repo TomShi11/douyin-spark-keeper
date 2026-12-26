@@ -9,25 +9,34 @@
   <body>
     <header class="app-header">
       <div class="brand-group">
-        <div class="brand-badge">🔥</div>
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3c.5 3.6-2.5 5.4-2.5 8.5a2.5 2.5 0 0 0 5 0c0-1.2-.5-2.2-1-3 2.5 1.3 4.5 4 4.5 7A6 6 0 0 1 6 15.5c0-4.2 3.2-7.5 6-12.5Z" />
+          </svg>
+        </div>
         <div class="brand-info">
           <div class="brand-title-row">
             <h1 class="brand-title">抖音续火花助手</h1>
-            <span class="version-tag">v2.0.2</span>
+            <span class="version-tag">2.0.3</span>
           </div>
         </div>
       </div>
       <div id="autoState" class="status-indicator on" title="自动运行状态">
-        <span class="dot"></span>
+        <span class="dot" aria-hidden="true"></span>
         <span class="status-text">自动运行中</span>
       </div>
     </header>
 
     <main class="main-content">
-      <!-- 仪表盘看板卡片 -->
-      <section class="card dashboard-card">
-        <div class="status-banner" id="statusBanner">
-          <span id="statusIcon" class="status-icon">🔥</span>
+      <!-- 核心状态概览组 -->
+      <section class="group-surface dashboard-card" aria-label="今日运行状态">
+        <div class="status-banner" id="statusBanner" data-tone="neutral">
+          <span id="statusIcon" class="status-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 7v5l3 2" />
+            </svg>
+          </span>
           <div class="status-texts">
             <div id="todayHeadline" class="status-headline">正在读取状态…</div>
             <div id="todaySubline" class="status-subline">请稍候</div>
@@ -37,59 +46,77 @@
 
         <div class="stat-grid">
           <div class="stat-item">
+            <span class="stat-label">今日续火</span>
             <div class="stat-value-group">
               <span id="statTodayCount" class="stat-num">0</span>
               <span class="stat-unit">人</span>
             </div>
-            <span class="stat-label">今日续火</span>
           </div>
-          <div class="stat-divider"></div>
           <div class="stat-item">
+            <span class="stat-label">上次执行</span>
             <div class="stat-value-group">
               <span id="lastRun" class="stat-val">--</span>
             </div>
-            <span class="stat-label">上次执行</span>
           </div>
-          <div class="stat-divider"></div>
           <div class="stat-item">
+            <span class="stat-label">执行结果</span>
             <div class="stat-value-group">
               <span id="lastResult" class="stat-val value">--</span>
             </div>
-            <span class="stat-label">执行结果</span>
           </div>
         </div>
       </section>
 
-      <!-- 操作按钮组 -->
-      <section class="actions">
-        <button id="runNow" class="primary-btn primary">
+      <!-- 操作控件组 -->
+      <section class="actions" aria-label="快捷操作">
+        <button id="runNow" class="primary-btn primary" type="button">
           <span class="btn-spinner" aria-hidden="true"></span>
-          <span class="btn-icon">⚡</span>
+          <span class="btn-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+            </svg>
+          </span>
           <span class="btn-text">立即执行一次</span>
         </button>
+
         <div class="action-subgroup">
-          <button id="openOptions" class="secondary-btn" title="打开扩展设置">
-            <span class="btn-icon">⚙️</span>
-            <span class="btn-text">设置</span>
+          <button id="openChat" class="secondary-btn" type="button" title="在网页中打开私信聊天">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+            </span>
+            <span class="btn-text">打开私信</span>
           </button>
-          <button id="openChat" class="secondary-btn" title="在网页中打开私信聊天">
-            <span class="btn-icon">💬</span>
-            <span class="btn-text">私信</span>
+          <button id="openOptions" class="secondary-btn" type="button" title="打开扩展设置">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="7" x2="20" y2="7" />
+                <line x1="4" y1="17" x2="20" y2="17" />
+                <circle cx="9" cy="7" r="2.2" fill="var(--surface)" />
+                <circle cx="15" cy="17" r="2.2" fill="var(--surface)" />
+              </svg>
+            </span>
+            <span class="btn-text">偏好设置</span>
           </button>
         </div>
+
         <p id="runFeedback" class="run-feedback" role="status" aria-live="polite" hidden></p>
       </section>
 
-      <!-- 日志面板卡片 -->
-      <section class="card logs-card">
-        <div class="logs-header">
+      <!-- 最近日志分组 -->
+      <section class="logs-section" aria-label="最近日志">
+        <div class="section-header">
           <div class="logs-title-wrap">
-            <span class="logs-title">最近日志</span>
+            <h2 class="section-title">最近日志</h2>
             <span id="logCountBadge" class="count-badge">0</span>
           </div>
-          <button id="clearLogs" class="link-btn link" title="清空日志记录">清空</button>
+          <button id="clearLogs" class="link-btn link" type="button" title="清空日志记录">清空</button>
         </div>
-        <ul id="logs" class="logs logs-list"></ul>
+
+        <div class="group-surface logs-card">
+          <ul id="logs" class="logs logs-list"></ul>
+        </div>
       </section>
     </main>
 
