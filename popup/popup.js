@@ -49,17 +49,27 @@ const EVENT_TEXT = {
   config_updated: '设置已更新'
 };
 
+// 实心高对比状态图标 (遵循 Liquid Glass 悬浮/透光层使用实心图标原则)
 const STATUS_SVG = {
-  busy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',
-  ok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
-  warn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
-  err: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>',
-  paused: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
-  idle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.5 3.6-2.5 5.4-2.5 8.5a2.5 2.5 0 0 0 5 0c0-1.2-.5-2.2-1-3 2.5 1.3 4.5 4 4.5 7A6 6 0 0 1 6 15.5c0-4.2 3.2-7.5 6-12.5Z"/></svg>'
+  busy: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M13.6 2.2a.75.75 0 0 0-1.32-.48L4.4 12.2a.75.75 0 0 0 .6 1.2h5.25l-.85 8.4a.75.75 0 0 0 1.34.53l8.86-10.5a.75.75 0 0 0-.57-1.23h-5.43V2.2Z"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.3 7.7-5.1 5.2a1 1 0 0 1-1.42 0l-2.1-2.1a1 1 0 1 1 1.42-1.42l1.39 1.4 4.39-4.5a1 1 0 1 1 1.42 1.42Z"/></svg>',
+  warn: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0ZM12 9a1 1 0 0 1 1 1v3.5a1 1 0 1 1-2 0V10a1 1 0 0 1 1-1Zm0 8.2a1.15 1.15 0 1 1 0-2.3 1.15 1.15 0 0 1 0 2.3Z"/></svg>',
+  err: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.7 12.3a1 1 0 1 1-1.4 1.4L12 13.4l-2.3 2.3a1 1 0 0 1-1.4-1.4l2.3-2.3-2.3-2.3a1 1 0 0 1 1.4-1.4l2.3 2.3 2.3-2.3a1 1 0 1 1 1.4 1.4L13.4 12l2.3 2.3Z"/></svg>',
+  paused: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M8 5a2 2 0 0 0-2 2v10a2 2 0 0 0 4 0V7a2 2 0 0 0-2-2Zm8 0a2 2 0 0 0-2 2v10a2 2 0 0 0 4 0V7a2 2 0 0 0-2-2Z"/></svg>',
+  idle: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.7 2.4c-.3-.5-1-.4-1.2.1C9.5 7.4 5.5 9.8 5.5 14.7A6.5 6.5 0 0 0 12 21.2a6.5 6.5 0 0 0 6.5-6.5c0-3.4-2.1-6.2-4.6-7.8-.5-.3-1.1.1-1 .7.1 1 .1 2.2-.6 3-.6.6-1.6.4-1.8-.4-.4-1.9.7-4.5 2.2-7.8Z"/></svg>'
 };
 
 const $ = (id) => document.getElementById(id);
 let runRequestPending = false;
+
+// 指针跟随液态镜面高光 (Specular Rim Highlight)
+document.querySelectorAll('[data-lg-specular]').forEach((el) => {
+  el.addEventListener('pointermove', (event) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--lg-mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--lg-my', `${event.clientY - rect.top}px`);
+  });
+});
 
 function fmtTime(ts) {
   const d = new Date(ts);
@@ -253,7 +263,7 @@ async function refresh() {
   const autoEl = $('autoState');
   if (autoEl) {
     const isAuto = Boolean(config.autoRunEnabled);
-    autoEl.className = 'status-indicator pill ' + (isAuto ? 'on' : 'off');
+    autoEl.className = 'lg-surface status-indicator pill ' + (isAuto ? 'on' : 'off');
     const textEl = autoEl.querySelector('.status-text');
     if (textEl) {
       textEl.textContent = isAuto ? '自动运行中' : '已暂停';
@@ -263,6 +273,7 @@ async function refresh() {
   }
 
   const info = describeDashboard(state, today, busy, config);
+  if (document.body) document.body.dataset.tone = info.tone;
   const banner = $('statusBanner');
   if (banner) banner.dataset.tone = info.tone;
   const iconEl = $('statusIcon');
@@ -306,7 +317,7 @@ function setRunFeedback(message, kind = '') {
   const feedback = $('runFeedback');
   if (!feedback) return;
   feedback.textContent = message;
-  feedback.className = 'run-feedback' + (kind ? ' ' + kind : '');
+  feedback.className = 'lg-notice run-feedback' + (kind ? ' ' + kind : '');
   feedback.hidden = !message;
 }
 

@@ -7,6 +7,15 @@ const $ = (id) => document.getElementById(id);
 let baselineSnapshot = '';
 let toastTimer = null;
 
+// 指针跟随液态镜面高光 (LiquidUI Specular Rim)
+document.querySelectorAll('[data-lg-specular]').forEach((el) => {
+  el.addEventListener('pointermove', (event) => {
+    const rect = el.getBoundingClientRect();
+    el.style.setProperty('--lg-mx', `${event.clientX - rect.left}px`);
+    el.style.setProperty('--lg-my', `${event.clientY - rect.top}px`);
+  });
+});
+
 function send(type, payload = {}) {
   return new Promise((resolve) => {
     chrome.runtime.sendMessage({ type, ...payload }, (resp) => {
@@ -25,7 +34,7 @@ function showToast(text, type = 'ok') {
   clearTimeout(toastTimer);
   msg.textContent = text;
   if (icon) icon.textContent = type === 'ok' ? '✓' : '!';
-  toast.className = 'toast-popup toast-' + type + ' show';
+  toast.className = 'lg-surface toast-popup toast-' + type + ' show';
   toast.hidden = false;
 
   toastTimer = setTimeout(() => {
@@ -125,7 +134,7 @@ function fillForm(config) {
   const overrideText = config.selectorOverrides ? JSON.stringify(config.selectorOverrides, null, 2) : '';
   $('selectorOverrides').value = overrideText;
 
-  // 若用户已配置自定义选择器，自动展开高级披露区块
+  // 若用户已配置自定义选择器，自动展开高级披露面板
   const expertDisclosure = $('expertDisclosure');
   if (expertDisclosure && overrideText) {
     expertDisclosure.open = true;
@@ -409,7 +418,7 @@ if ('IntersectionObserver' in window && sections.length > 0) {
         setActiveNav(visible[0].target.id);
       }
     },
-    { rootMargin: '-72px 0px -60% 0px', threshold: 0.05 }
+    { rootMargin: '-88px 0px -60% 0px', threshold: 0.05 }
   );
   sections.forEach((sec) => observer.observe(sec));
 }
