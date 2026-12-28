@@ -86,9 +86,28 @@ function updateCounters() {
   }
 }
 
+function getSelectedScheduleMode() {
+  const checked = document.querySelector('input[name="scheduleMode"]:checked');
+  return checked ? checked.value : DEFAULT_CONFIG.scheduleMode;
+}
+
+function syncScheduleUI() {
+  const mode = getSelectedScheduleMode();
+  const timeRow = $('scheduledTimeRow');
+  if (timeRow) {
+    timeRow.hidden = mode !== 'daily_time';
+  }
+  const scheduleRow = $('scheduleRow');
+  if (scheduleRow && $('autoRunEnabled')) {
+    scheduleRow.classList.toggle('is-dimmed', !$('autoRunEnabled').checked);
+  }
+}
+
 function getFormSnapshot() {
   return JSON.stringify({
     autoRunEnabled: $('autoRunEnabled').checked,
+    scheduleMode: getSelectedScheduleMode(),
+    scheduledTime: ($('scheduledTime') && $('scheduledTime').value) || DEFAULT_CONFIG.scheduledTime,
     chatUrl: ($('chatUrl').value || '').trim(),
     sparkText: ($('sparkText').value || '').trim(),
     debugDom: $('debugDom').checked,
@@ -123,6 +142,10 @@ function checkDirty() {
 
 function fillForm(config) {
   $('autoRunEnabled').checked = Boolean(config.autoRunEnabled);
+  const mode = config.scheduleMode === 'daily_time' ? 'daily_time' : 'startup';
+  const modeInput = document.querySelector(`input[name="scheduleMode"][value="${mode}"]`);
+  if (modeInput) modeInput.checked = true;
+  if ($('scheduledTime')) $('scheduledTime').value = config.scheduledTime || DEFAULT_CONFIG.scheduledTime;
   $('chatUrl').value = config.chatUrl || '';
   $('sparkText').value = config.sparkText || '';
   $('debugDom').checked = Boolean(config.debugDom);
@@ -140,6 +163,7 @@ function fillForm(config) {
     expertDisclosure.open = true;
   }
 
+  syncScheduleUI();
   updateCounters();
   markClean();
 }
@@ -156,6 +180,8 @@ async function save() {
   }
   const next = normalizeConfig({
     autoRunEnabled: $('autoRunEnabled').checked,
+    scheduleMode: getSelectedScheduleMode(),
+    scheduledTime: ($('scheduledTime') && $('scheduledTime').value) || DEFAULT_CONFIG.scheduledTime,
     chatUrl: $('chatUrl').value,
     sparkText: $('sparkText').value,
     debugDom: $('debugDom').checked,
@@ -373,9 +399,32 @@ document.querySelectorAll('.quick-emoji-btn').forEach((btn) => {
   }
 });
 
+// 执行时机模式切换与常用时刻预设
+document.querySelectorAll('input[name="scheduleMode"]').forEach((radio) => {
+  radio.addEventListener('change', () => {
+    syncScheduleUI();
+    checkDirty();
+  });
+});
+
+document.querySelectorAll('.time-preset-tag').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const time = btn.getAttribute('data-time');
+    if (time && $('scheduledTime')) {
+      $('scheduledTime').value = time;
+      checkDirty();
+    }
+  });
+});
+
+if ($('autoRunEnabled')) {
+  $('autoRunEnabled').addEventListener('change', syncScheduleUI);
+}
+
 // 监听所有输入字段触发未保存修改检测
 [
   'autoRunEnabled',
+  'scheduledTime',
   'chatUrl',
   'sparkText',
   'debugDom',

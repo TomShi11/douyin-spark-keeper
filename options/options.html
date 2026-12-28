@@ -20,7 +20,7 @@
           </div>
           <div class="brand-meta">
             <h1 class="brand-name">抖音续火花助手</h1>
-            <span class="version-capsule">v2.0.4</span>
+            <span class="version-capsule">v2.0.5</span>
           </div>
         </div>
 
@@ -84,12 +84,47 @@
               <div class="setting-row row-inline">
                 <div class="row-copy">
                   <label for="autoRunEnabled" class="row-title">启用每日自动执行</label>
-                  <p class="row-subtitle">浏览器启动后后台静默打开私信并向带火花好友发送问候，不抢占前台焦点。</p>
+                  <p class="row-subtitle">后台静默打开私信并向带火花好友发送问候，不抢占前台焦点。</p>
                 </div>
                 <label class="lg-switch toggle-switch">
                   <input type="checkbox" id="autoRunEnabled" />
                   <span class="toggle-track"></span>
                 </label>
+              </div>
+
+              <!-- 执行时机选择行 (LiquidUI Segmented Control + Progressive Time Picker) -->
+              <div class="setting-row row-stack" id="scheduleRow">
+                <div class="row-copy">
+                  <div class="row-title">执行时机</div>
+                  <p class="row-subtitle">默认在启动浏览器时立即自动执行，也可切换为每日指定时间触发。</p>
+                </div>
+                <div class="row-control schedule-control">
+                  <div class="lg-surface lg-segmented" role="radiogroup" aria-label="执行时机" data-lg-specular>
+                    <label class="lg-seg-option">
+                      <input type="radio" name="scheduleMode" id="modeStartup" value="startup" checked />
+                      <span class="lg-seg-face">启动浏览器时立即执行</span>
+                    </label>
+                    <label class="lg-seg-option">
+                      <input type="radio" name="scheduleMode" id="modeDailyTime" value="daily_time" />
+                      <span class="lg-seg-face">每日定时执行</span>
+                    </label>
+                  </div>
+
+                  <div id="scheduledTimeRow" class="schedule-time-panel" hidden>
+                    <div class="time-input-row">
+                      <label for="scheduledTime" class="time-label">每日执行时间</label>
+                      <input type="time" id="scheduledTime" class="lg-field time-input" value="09:00" />
+                    </div>
+                    <div class="preset-row time-preset-row">
+                      <span class="preset-label">常用时刻</span>
+                      <button type="button" class="lg-chip time-preset-tag" data-time="08:00">08:00</button>
+                      <button type="button" class="lg-chip time-preset-tag" data-time="09:00">09:00</button>
+                      <button type="button" class="lg-chip time-preset-tag" data-time="12:00">12:00</button>
+                      <button type="button" class="lg-chip time-preset-tag" data-time="21:00">21:00</button>
+                    </div>
+                    <p class="time-footnote">若当天该时刻已过或已完成，将自动排定在明天同一时间执行。</p>
+                  </div>
+                </div>
               </div>
 
               <!-- 聊天页地址行 -->

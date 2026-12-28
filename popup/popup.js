@@ -223,11 +223,14 @@ function describeDashboard(state, today, busy, config) {
       statusCls: ''
     };
   }
+  const isDailyTime = config.scheduleMode === 'daily_time';
   return {
     iconKey: 'idle',
     tone: 'idle',
     headline: '今天尚未执行',
-    subline: '等待定时触发或点击下方立即执行',
+    subline: isDailyTime
+      ? `已定时每日 ${config.scheduledTime || '09:00'} 自动执行，或点击下方立即运行`
+      : '启动浏览器时立即自动执行，或点击下方手动运行',
     statusText: '今天尚未执行',
     statusCls: ''
   };

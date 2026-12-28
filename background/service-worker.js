@@ -1,11 +1,10 @@
 /*
- * 后台调度：启动后随机延迟 -> 后台非激活标签打开抖音私信 -> 握手 -> 长连接执行 -> 收尾。
+ * 后台调度：默认启动浏览器立即执行（可选每日定时执行） -> 后台非激活标签打开抖音私信 -> 握手 -> 长连接执行 -> 收尾。
  */
 import {
   ALARM_RUN,
   ALARM_RETRY,
-  STARTUP_DELAY_MIN_MINUTES,
-  STARTUP_DELAY_MAX_MINUTES,
+  SCHEDULE_MODES,
   RETRY_PERIOD_MINUTES,
   MAX_RETRY_PER_DAY,
   HANDSHAKE_TIMEOUT_MS,
@@ -19,6 +18,7 @@ import { MSG, ABORT_REASON_TEXT } from '../shared/messages.js';
 import {
   getConfig,
   chatUrlCandidates,
+  computeNextScheduledTime,
   getState,
   patchState,
   addLog,
@@ -96,15 +96,18 @@ async function closeOrphanTab() {
 
 /* ------------------------------ 调度 ------------------------------ */
 
-function randomStartupDelayMinutes() {
-  const span = STARTUP_DELAY_MAX_MINUTES - STARTUP_DELAY_MIN_MINUTES;
-  return STARTUP_DELAY_MIN_MINUTES + Math.random() * span;
+function formatScheduleTarget(ts, now = new Date()) {
+  const target = new Date(ts);
+  const hhmm = `${String(target.getHours()).padStart(2, '0')}:${String(target.getMinutes()).padStart(2, '0')}`;
+  const isToday = todayKey(target) === todayKey(now);
+  return `${isToday ? '今天' : '明天'} ${hhmm}`;
 }
 
-async function scheduleDailyRun(trigger) {
+async function scheduleDailyRun(trigger, { runImmediatelyOnStartup = false } = {}) {
   const config = await getConfig();
   const state = await getState();
-  const today = todayKey();
+  const now = new Date();
+  const today = todayKey(now);
 
   if (state.lastSuccessDate !== today) {
     await patchState({ todaySentCount: 0, retryCount: 0 });
@@ -117,16 +120,36 @@ async function scheduleDailyRun(trigger) {
   }
 
   if (!config.autoRunEnabled) {
+    await chrome.alarms.clear(ALARM_RUN);
     await addLog('info', 'auto_disabled', `已关闭自动执行（${trigger}）`);
     return;
   }
-  if (isDoneToday(state, today)) {
+
+  const doneToday = isDoneToday(state, today);
+
+  if (config.scheduleMode === SCHEDULE_MODES.DAILY_TIME) {
+    const when = computeNextScheduledTime(config.scheduledTime, now, doneToday);
+    await chrome.alarms.create(ALARM_RUN, { when });
+    const targetText = formatScheduleTarget(when, now);
+    if (doneToday) {
+      await addLog('info', 'skipped_today', `今天已完成，下次将于 ${targetText} 执行（${trigger}）`);
+    } else {
+      await addLog('info', 'scheduled', `将在 ${targetText} 自动执行（${trigger}）`);
+    }
+    return;
+  }
+
+  // 默认模式：启动浏览器立即执行
+  await chrome.alarms.clear(ALARM_RUN);
+  if (doneToday) {
     await addLog('info', 'skipped_today', `今天已完成，跳过（${trigger}）`);
     return;
   }
-  const delay = randomStartupDelayMinutes();
-  await chrome.alarms.create(ALARM_RUN, { delayInMinutes: delay });
-  await addLog('info', 'scheduled', `将在约 ${delay.toFixed(1)} 分钟后执行（${trigger}）`);
+  if (runImmediatelyOnStartup) {
+    await runOnce(trigger);
+    return;
+  }
+  await addLog('info', 'scheduled', `已设为启动浏览器时立即执行（${trigger}）`);
 }
 
 async function scheduleRetry(detail) {
@@ -466,6 +489,12 @@ async function handleOutcome(outcome, tabId) {
     await addLog('info', 'run_done', `本次发出 ${sent} 人，跳过 ${p.skipped || 0} 人，失败 ${p.failed || 0} 人`);
     await BADGE.success(ledger.entries.length || sent);
     await chrome.alarms.clear(ALARM_RETRY);
+    // 每日定时模式下，完成后顺手排定明天的闹钟（支持浏览器长期不关机）
+    const cfg = await getConfig();
+    if (cfg.autoRunEnabled && cfg.scheduleMode === SCHEDULE_MODES.DAILY_TIME) {
+      const nextWhen = computeNextScheduledTime(cfg.scheduledTime, new Date(), true);
+      await chrome.alarms.create(ALARM_RUN, { when: nextWhen });
+    }
     await closeTab(tabId);
     return;
   }
@@ -520,7 +549,7 @@ chrome.runtime.onInstalled.addListener(() => {
 
 chrome.runtime.onStartup.addListener(() => {
   closeOrphanTab()
-    .then(() => scheduleDailyRun('浏览器启动'))
+    .then(() => scheduleDailyRun('浏览器启动', { runImmediatelyOnStartup: true }))
     .catch(() => {});
 });
 

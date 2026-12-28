@@ -1,7 +1,15 @@
 // 配置 / 状态 / 日志的读写与纯逻辑函数。
 // 注意：本文件内不在顶层访问 chrome API，便于在 Node 下做单元测试。
 
-import { DEFAULT_CONFIG, DEFAULT_STATE, LOG_LIMIT, CHAT_URL_FALLBACKS, SPARK_TEXT } from './config.js';
+import {
+  DEFAULT_CONFIG,
+  DEFAULT_STATE,
+  LOG_LIMIT,
+  CHAT_URL_FALLBACKS,
+  SPARK_TEXT,
+  SCHEDULE_MODES,
+  DEFAULT_SCHEDULED_TIME
+} from './config.js';
 
 /* ------------------------------ 纯函数部分 ------------------------------ */
 
@@ -35,6 +43,33 @@ function toNameList(value) {
     out.push(name);
   }
   return out;
+}
+
+// 归一化执行时机模式：仅允许 startup / daily_time，默认 startup（启动浏览器立即执行）
+export function normalizeScheduleMode(value) {
+  return value === SCHEDULE_MODES.DAILY_TIME ? SCHEDULE_MODES.DAILY_TIME : SCHEDULE_MODES.STARTUP;
+}
+
+// 归一化每日定时时刻：格式 HH:MM（24 小时制），非法回退默认值
+export function normalizeScheduledTime(value) {
+  if (typeof value !== 'string') return DEFAULT_SCHEDULED_TIME;
+  const match = value.trim().match(/^([01]?\d|2[0-3]):([0-5]?\d)$/);
+  if (!match) return DEFAULT_SCHEDULED_TIME;
+  const hh = String(Number(match[1])).padStart(2, '0');
+  const mm = String(Number(match[2])).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+// 计算下一次每日定时执行的本地时间戳（毫秒）
+export function computeNextScheduledTime(hhmm, now = new Date(), doneToday = false) {
+  const normalized = normalizeScheduledTime(hhmm);
+  const [hour, minute] = normalized.split(':').map(Number);
+  const target = new Date(now.getTime());
+  target.setHours(hour, minute, 0, 0);
+  if (doneToday || target.getTime() <= now.getTime()) {
+    target.setDate(target.getDate() + 1);
+  }
+  return target.getTime();
 }
 
 // 归一化聊天页地址：必须是 https://www.douyin.com 下的地址，否则回退默认值
@@ -86,6 +121,8 @@ export function normalizeConfig(raw) {
   }
   return {
     autoRunEnabled: src.autoRunEnabled === undefined ? DEFAULT_CONFIG.autoRunEnabled : Boolean(src.autoRunEnabled),
+    scheduleMode: normalizeScheduleMode(src.scheduleMode),
+    scheduledTime: normalizeScheduledTime(src.scheduledTime),
     chatUrl: normalizeChatUrl(src.chatUrl),
     sparkText: normalizeSparkText(src.sparkText),
     whitelist: toNameList(src.whitelist),

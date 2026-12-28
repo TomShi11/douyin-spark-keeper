@@ -21,9 +21,12 @@ export const SPARK_TEXT = '🔥';
 export const ALARM_RUN = 'spark:run';
 export const ALARM_RETRY = 'spark:retry';
 
-// 启动后随机延迟窗口（分钟）
-export const STARTUP_DELAY_MIN_MINUTES = 1;
-export const STARTUP_DELAY_MAX_MINUTES = 5;
+// 执行时机模式：默认启动浏览器立即执行，可选每日定时执行
+export const SCHEDULE_MODES = {
+  STARTUP: 'startup',
+  DAILY_TIME: 'daily_time'
+};
+export const DEFAULT_SCHEDULED_TIME = '09:00';
 
 // 一般性失败重试
 export const RETRY_PERIOD_MINUTES = 30;
@@ -48,6 +51,8 @@ export const LOG_LIMIT = 200;
 
 export const DEFAULT_CONFIG = {
   autoRunEnabled: true,
+  scheduleMode: SCHEDULE_MODES.STARTUP,
+  scheduledTime: DEFAULT_SCHEDULED_TIME,
   chatUrl: IM_URL,
   sparkText: SPARK_TEXT,
   whitelist: [],

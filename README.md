@@ -6,7 +6,7 @@
 
 后台静默调度 · 虚拟列表自适应 · 聊天记录幂等校验 · 零重复打扰
 
-[![版本](https://img.shields.io/badge/version-2.0.4-fe2c55)](https://github.com/TomShi11/douyin-spark-keeper/releases/latest)
+[![版本](https://img.shields.io/badge/version-2.0.5-fe2c55)](https://github.com/TomShi11/douyin-spark-keeper/releases/latest)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3-4285f4)](https://developer.chrome.com/docs/extensions/mv3/intro/)
 [![测试覆盖](https://img.shields.io/badge/tests-237%20passed-12a150)](#自动化测试)
 [![License](https://img.shields.io/badge/license-MIT-666)](LICENSE)
@@ -33,7 +33,7 @@
 
 | 模块 | 核心能力 | 技术说明 |
 |---|---|---|
-| 🕐 **定时调度** | 开机静默唤醒 | 浏览器启动后延迟 1–5 分钟触发，每日成功执行一次后自动休眠 |
+| 🕐 **定时调度** | 启动即跑 / 可选定时 | 默认启动浏览器后立即后台静默执行，也可在设置中指定每日固定时间自动触发 |
 | 🔍 **会话识别** | 深度火花扫描 | 支持标准火花图标、天数文本、挽回期（「重燃中 N/M」）多维度判定 |
 | 🎯 **精准寻址** | 图像指纹比对 | 提取头像文件哈希特征作为会话唯一标识，拦截会话重排引发的误发 |
 | 🛡️ **四重幂等** | 严格防重复防线 | 每日闸门 → 会话身份校验 → 消息气泡拓扑判定 → 异常阻断熔断 |
@@ -103,7 +103,8 @@
 
 | 配置项 | 默认值 | 作用域与说明 |
 |---|---|---|
-| **自动执行** | 开启 | 每日定时唤醒与后台执行开关 |
+| **自动执行** | 开启 | 每日后台自动执行总开关 |
+| **执行时机** | 启动浏览器立即执行 | 默认启动浏览器立即执行，可选「每日定时执行」并自定义时刻（如 `09:00`） |
 | **发送内容** | `🔥` | 每次自动发送的消息内容（最长 40 字符，支持 Emoji） |
 | **单次上限** | `50` 人 | 单次调度处理的最大好友人数（上限 100） |
 | **发送间隔** | `2000`–`5000` ms | 拟人化随机延迟区间，降低频控风险 |
