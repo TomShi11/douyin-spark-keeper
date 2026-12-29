@@ -1,50 +1,83 @@
-/* Liquid Glass / LiquidUI Design System — Popup */
+/* Liquid Glass / Clear Optical Translucent Design System — Popup */
 :root {
   color-scheme: light dark;
 
-  --page: #ffffff;
-  --ink: #000000;
-  --soft: #6e6e73;
-  --faint: rgba(0, 0, 0, 0.38);
-  --line: rgba(0, 0, 0, 0.08);
+  --page: #f5f7fb;
+  --ink: #0a0a0d;
+  --soft: rgba(15, 18, 28, 0.62);
+  --faint: rgba(15, 18, 28, 0.38);
+  --line: rgba(15, 18, 28, 0.08);
 
   --lg-accent: #007aff;
-  --lg-accent-bright: #0088ff;
-  --lg-ok: #1b8a3a;
+  --lg-ok: #178038;
   --lg-ok-dot: #34c759;
-  --lg-warn: #b86600;
+  --lg-warn: #b35f00;
   --lg-warn-dot: #ff9500;
   --lg-err: #d70015;
   --lg-err-dot: #ff3b30;
-  --lg-spark: #ff5e2b;
+  --lg-spark: #ff5a26;
 
-  /* LiquidUI Glass Surface Tokens (Light) */
-  --lg-bg: rgba(253, 253, 253, 0.68);
-  --lg-bg-hover: rgba(255, 255, 255, 0.82);
-  --lg-item-hover: rgba(0, 0, 0, 0.06);
-  --lg-item-active: rgba(0, 0, 0, 0.11);
-  --lg-blur: blur(14px) saturate(1.45);
+  /* Clear Optical Liquid Glass Tokens (Light — 真正清透、低白雾、强折射) */
+  --lg-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.24) 52%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  --lg-bg-hover: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.68) 0%,
+    rgba(255, 255, 255, 0.34) 52%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  --lg-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.32) 34%,
+    rgba(255, 255, 255, 0.12) 64%,
+    rgba(255, 255, 255, 0.68) 100%
+  );
+  --lg-blur: blur(18px) saturate(1.9) contrast(1.03) brightness(1.03);
   --lg-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.85),
-    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.35),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.44),
-    0 0 0 0.5px rgba(0, 0, 0, 0.11),
-    0 7px 16px -4px rgba(0, 0, 0, 0.075);
+    inset 0 1px 1px rgba(255, 255, 255, 0.82),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 10px 24px -6px rgba(15, 23, 42, 0.11),
+    0 2px 6px -1px rgba(15, 23, 42, 0.05);
 
-  --lg-prominent-bg: linear-gradient(180deg, rgba(16, 138, 255, 0.92), rgba(0, 122, 255, 0.96));
+  /* Tinted Clear Water-Drop Glass (蓝宝石透明水珠主按钮) */
+  --lg-prominent-bg: linear-gradient(
+    165deg,
+    rgba(46, 158, 255, 0.78) 0%,
+    rgba(0, 118, 255, 0.66) 52%,
+    rgba(0, 102, 240, 0.8) 100%
+  );
+  --lg-prominent-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(195, 228, 255, 0.34) 38%,
+    rgba(255, 255, 255, 0.12) 66%,
+    rgba(165, 214, 255, 0.6) 100%
+  );
   --lg-prominent-shadow:
-    inset 0 1px 0.75px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 1px rgba(0, 44, 120, 0.2),
-    0 0 0 0.5px rgba(0, 95, 210, 0.28),
-    0 8px 20px -4px rgba(0, 122, 255, 0.34);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(0, 48, 140, 0.24),
+    0 0 0 0.5px rgba(0, 102, 235, 0.25),
+    0 12px 26px -6px rgba(0, 122, 255, 0.42),
+    0 3px 8px -2px rgba(0, 122, 255, 0.24);
 
-  --lg-specular-color: rgba(255, 255, 255, 0.7);
-  --ambient-a: rgba(255, 118, 64, 0.18);
-  --ambient-b: rgba(0, 122, 255, 0.13);
+  --lg-item-hover: rgba(255, 255, 255, 0.44);
+  --lg-item-active: rgba(255, 255, 255, 0.62);
+  --lg-specular-color: rgba(255, 255, 255, 0.82);
+
+  /* 柔和多色光学基底，确保清透玻璃可见色泽透射 */
+  --ambient-a: rgba(255, 112, 54, 0.3);
+  --ambient-b: rgba(0, 128, 255, 0.26);
+  --ambient-c: rgba(168, 85, 247, 0.16);
 
   --space-tight: 8px;
   --space-group: 18px;
-  --space-section: 26px;
+  --space-section: 24px;
 
   --font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Segoe UI", "Microsoft YaHei", system-ui, sans-serif;
 }
@@ -53,66 +86,100 @@
   :root {
     color-scheme: dark;
 
-    --page: #000000;
+    --page: #07080d;
     --ink: #ffffff;
-    --soft: #98989d;
-    --faint: rgba(255, 255, 255, 0.38);
-    --line: rgba(255, 255, 255, 0.1);
+    --soft: rgba(240, 244, 255, 0.68);
+    --faint: rgba(240, 244, 255, 0.38);
+    --line: rgba(255, 255, 255, 0.11);
 
-    --lg-accent: #0a84ff;
-    --lg-accent-bright: #2e98ff;
-    --lg-ok: #30d158;
+    --lg-accent: #1a90ff;
+    --lg-ok: #34d363;
     --lg-ok-dot: #30d158;
     --lg-warn: #ffd60a;
     --lg-warn-dot: #ffd60a;
     --lg-err: #ff6961;
     --lg-err-dot: #ff453a;
-    --lg-spark: #ff7d47;
+    --lg-spark: #ff824d;
 
-    /* LiquidUI Glass Surface Tokens (Dark) */
-    --lg-bg: rgba(42, 42, 46, 0.68);
-    --lg-bg-hover: rgba(56, 56, 62, 0.76);
-    --lg-item-hover: rgba(255, 255, 255, 0.1);
-    --lg-item-active: rgba(255, 255, 255, 0.16);
-    --lg-blur: blur(16px) saturate(1.5);
+    /* Clear Optical Liquid Glass Tokens (Dark — 清透烟熏水晶玻璃) */
+    --lg-bg: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.05) 52%,
+      rgba(255, 255, 255, 0.11) 100%
+    );
+    --lg-bg-hover: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.09) 52%,
+      rgba(255, 255, 255, 0.16) 100%
+    );
+    --lg-rim: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.48) 0%,
+      rgba(255, 255, 255, 0.14) 35%,
+      rgba(255, 255, 255, 0.05) 65%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+    --lg-blur: blur(20px) saturate(1.9) brightness(1.08);
     --lg-shadow:
-      inset 0 0.75px 0.5px rgba(255, 255, 255, 0.26),
-      inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.16),
+      inset 0 1px 0.75px rgba(255, 255, 255, 0.28),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.24),
       0 0 0 0.5px rgba(0, 0, 0, 0.42),
-      0 8px 20px -4px rgba(0, 0, 0, 0.46);
+      0 12px 28px -6px rgba(0, 0, 0, 0.56);
 
-    --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, 0.9), rgba(10, 132, 255, 0.94));
+    --lg-prominent-bg: linear-gradient(
+      165deg,
+      rgba(42, 156, 255, 0.72) 0%,
+      rgba(10, 126, 255, 0.58) 52%,
+      rgba(10, 114, 245, 0.74) 100%
+    );
+    --lg-prominent-rim: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(155, 212, 255, 0.24) 38%,
+      rgba(255, 255, 255, 0.08) 66%,
+      rgba(120, 195, 255, 0.44) 100%
+    );
     --lg-prominent-shadow:
-      inset 0 1px 0.75px rgba(255, 255, 255, 0.38),
-      inset 0 -1px 1px rgba(0, 32, 96, 0.34),
-      0 0 0 0.5px rgba(10, 132, 255, 0.4),
-      0 8px 22px -4px rgba(10, 132, 255, 0.42);
+      inset 0 1.25px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1.5px 2px rgba(0, 32, 100, 0.36),
+      0 0 0 0.5px rgba(64, 160, 255, 0.3),
+      0 12px 28px -4px rgba(10, 132, 255, 0.46);
 
-    --lg-specular-color: rgba(255, 255, 255, 0.24);
-    --ambient-a: rgba(255, 118, 64, 0.24);
-    --ambient-b: rgba(10, 132, 255, 0.22);
+    --lg-item-hover: rgba(255, 255, 255, 0.12);
+    --lg-item-active: rgba(255, 255, 255, 0.2);
+    --lg-specular-color: rgba(255, 255, 255, 0.3);
+
+    --ambient-a: rgba(255, 112, 54, 0.34);
+    --ambient-b: rgba(10, 136, 255, 0.34);
+    --ambient-c: rgba(191, 90, 242, 0.22);
   }
 }
 
-/* 状态色温环境光场，让上层液态玻璃拥有真实透色与折射感 */
+/* 状态色温环境光场 */
 body[data-tone="ok"] {
-  --ambient-a: rgba(52, 199, 89, 0.2);
-  --ambient-b: rgba(0, 122, 255, 0.12);
+  --ambient-a: rgba(52, 199, 89, 0.32);
+  --ambient-b: rgba(0, 136, 255, 0.24);
+  --ambient-c: rgba(90, 200, 250, 0.18);
 }
 
 body[data-tone="busy"] {
-  --ambient-a: rgba(0, 136, 255, 0.24);
-  --ambient-b: rgba(90, 200, 250, 0.18);
+  --ambient-a: rgba(0, 136, 255, 0.36);
+  --ambient-b: rgba(90, 200, 250, 0.3);
+  --ambient-c: rgba(120, 110, 255, 0.2);
 }
 
 body[data-tone="warn"] {
-  --ambient-a: rgba(255, 149, 0, 0.22);
-  --ambient-b: rgba(255, 204, 0, 0.12);
+  --ambient-a: rgba(255, 149, 0, 0.32);
+  --ambient-b: rgba(255, 204, 0, 0.22);
+  --ambient-c: rgba(255, 94, 43, 0.18);
 }
 
 body[data-tone="err"] {
-  --ambient-a: rgba(255, 59, 48, 0.22);
-  --ambient-b: rgba(255, 105, 97, 0.12);
+  --ambient-a: rgba(255, 59, 48, 0.32);
+  --ambient-b: rgba(255, 105, 97, 0.22);
+  --ambient-c: rgba(255, 149, 0, 0.15);
 }
 
 *,
@@ -141,15 +208,16 @@ body {
   user-select: none;
 }
 
+/* 贯穿背景的清透彩色光场，让上层透明玻璃呈现真实透色折射 */
 .ambient-field {
   position: fixed;
-  inset: -40px -40px auto -40px;
-  height: 240px;
+  inset: -40px -40px -20px -40px;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(60% 80% at 18% 12%, var(--ambient-a), transparent 72%),
-    radial-gradient(58% 78% at 86% 24%, var(--ambient-b), transparent 74%);
+    radial-gradient(62% 48% at 14% 8%, var(--ambient-a), transparent 68%),
+    radial-gradient(58% 48% at 88% 24%, var(--ambient-b), transparent 70%),
+    radial-gradient(66% 42% at 50% 62%, var(--ambient-c), transparent 74%);
   transition: background 420ms ease;
 }
 
@@ -170,7 +238,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ---------- 通用液态玻璃表面 (Liquid Glass Surface) ---------- */
+/* ---------- Clear Optical Liquid Glass Surface (菲涅尔 135° 渐变折射描边) ---------- */
 .lg-surface {
   position: relative;
   isolation: isolate;
@@ -178,10 +246,31 @@ a:focus-visible {
   backdrop-filter: var(--lg-blur);
   -webkit-backdrop-filter: var(--lg-blur);
   box-shadow: var(--lg-shadow);
-  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+  transition: background 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
 }
 
-/* 指针跟随镜面高光 (LiquidUI Specular Rim) */
+/* 1px Fresnel 光学折射高光边框（左上强反光 -> 中段隐去 -> 右下柔光） */
+.lg-surface::before,
+.lg-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lg-button::before {
+  background: var(--lg-prominent-rim);
+}
+
+/* 指针跟随镜面反光 (Specular Glint) */
 [data-lg-specular]::after {
   content: "";
   position: absolute;
@@ -189,10 +278,11 @@ a:focus-visible {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
+  z-index: 1;
   background: radial-gradient(
-    110px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    115px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
     var(--lg-specular-color),
-    transparent 68%
+    transparent 65%
   );
   transition: opacity 220ms ease;
 }
@@ -220,12 +310,13 @@ a:focus-visible {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 26px;
+  height: 26px;
   flex: 0 0 auto;
-  border-radius: 7px;
+  border-radius: 8px;
   color: var(--lg-spark);
-  background: rgba(255, 94, 43, 0.12);
+  background: rgba(255, 90, 38, 0.14);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
 }
 
 .brand-title-row {
@@ -278,17 +369,17 @@ a:focus-visible {
 .status-indicator.on .dot,
 .pill.on .dot {
   background: var(--lg-ok-dot);
-  box-shadow: 0 0 0 2.5px rgba(52, 199, 89, 0.22);
+  box-shadow: 0 0 0 2.5px rgba(52, 199, 89, 0.25);
 }
 
-/* ---------- 主内容节奏 (瑞士式层级留白) ---------- */
+/* ---------- 主内容节奏 ---------- */
 .main-content {
   display: flex;
   flex-direction: column;
   gap: var(--space-section);
 }
 
-/* ---------- 扁平内容平面 (Flatten Content Plane — 无外盒) ---------- */
+/* ---------- 扁平内容平面 (无外盒套娃) ---------- */
 .content-plane {
   display: flex;
   flex-direction: column;
@@ -309,32 +400,35 @@ a:focus-visible {
   margin-top: 2px;
   flex: 0 0 auto;
   border-radius: 999px;
-  background: rgba(120, 120, 128, 0.12);
+  background: rgba(120, 120, 128, 0.14);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45);
   color: var(--soft);
 }
 
 .status-banner[data-tone="idle"] .status-icon {
-  background: rgba(255, 94, 43, 0.14);
+  background: rgba(255, 90, 38, 0.16);
   color: var(--lg-spark);
 }
 
 .status-banner[data-tone="ok"] .status-icon {
-  background: rgba(52, 199, 89, 0.15);
+  background: rgba(52, 199, 89, 0.17);
   color: var(--lg-ok);
 }
 
 .status-banner[data-tone="busy"] .status-icon {
-  background: rgba(0, 122, 255, 0.15);
+  background: rgba(0, 122, 255, 0.17);
   color: var(--lg-accent);
 }
 
 .status-banner[data-tone="warn"] .status-icon {
-  background: rgba(255, 149, 0, 0.16);
+  background: rgba(255, 149, 0, 0.18);
   color: var(--lg-warn);
 }
 
 .status-banner[data-tone="err"] .status-icon {
-  background: rgba(255, 59, 48, 0.15);
+  background: rgba(255, 59, 48, 0.17);
   color: var(--lg-err);
 }
 
@@ -358,7 +452,6 @@ a:focus-visible {
   color: var(--soft);
 }
 
-/* 扁平 3 列指标：以字体大小对比与呼吸空间分隔，拒绝竖线盒子 */
 .stat-grid {
   display: grid;
   grid-template-columns: 0.9fr 1.05fr 1.15fr;
@@ -425,7 +518,7 @@ a:focus-visible {
   color: var(--soft);
 }
 
-/* ---------- 悬浮液态玻璃操作层 (Interactive Controls Above Glass) ---------- */
+/* ---------- 悬浮清透液态玻璃操作层 ---------- */
 .actions {
   display: flex;
   flex-direction: column;
@@ -448,12 +541,13 @@ button.primary {
   border-radius: 999px;
   background: var(--lg-prominent-bg);
   color: #ffffff;
-  backdrop-filter: blur(12px) saturate(1.4);
-  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9);
   box-shadow: var(--lg-prominent-shadow);
   font-size: 14px;
   font-weight: 600;
   letter-spacing: -0.012em;
+  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.22);
   cursor: pointer;
   transition: transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 160ms ease, opacity 160ms ease;
 }
@@ -461,14 +555,14 @@ button.primary {
 .lg-button:hover,
 .primary-btn:hover,
 button.primary:hover {
-  filter: brightness(1.06);
+  filter: brightness(1.07);
   transform: translateY(-1px);
 }
 
 .lg-button:active,
 .primary-btn:active,
 button.primary:active {
-  transform: scale(0.985);
+  transform: scale(0.982);
   -webkit-text-stroke: 0.25px;
 }
 
@@ -511,7 +605,7 @@ button.primary:active {
   }
 }
 
-/* LiquidUI 胶囊工具栏组 (Concentric Capsule Toolbar: outer 999px, padding 4px, inner 999px) */
+/* 同心圆角透明玻璃胶囊坞 */
 .lg-toolbar.action-subgroup {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -521,6 +615,8 @@ button.primary:active {
 }
 
 .lg-toolbar-item.secondary-btn {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -547,8 +643,8 @@ button.primary:active {
   -webkit-text-stroke: 0.25px;
 }
 
-/* LiquidUI Notice (22px 连续圆角流体涌现) */
 .lg-notice.run-feedback {
+  position: relative;
   padding: 10px 14px;
   border-radius: 22px;
   background: var(--lg-bg);
@@ -581,12 +677,12 @@ button.primary:active {
   }
 }
 
-/* ---------- 扁平日志流 (无卡片边框，直接印刷在平面上) ---------- */
+/* ---------- 扁平日志流 ---------- */
 .logs-section {
   display: flex;
   flex-direction: column;
   gap: var(--space-tight);
-  padding-top: 18px;
+  padding-top: 16px;
   border-top: 1px solid var(--line);
 }
 
@@ -632,7 +728,7 @@ button.primary:active {
 
 .link-btn:hover,
 .link:hover {
-  background: rgba(0, 122, 255, 0.12);
+  background: rgba(0, 122, 255, 0.14);
 }
 
 .logs,

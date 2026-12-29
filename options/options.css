@@ -1,60 +1,87 @@
-/* Liquid Glass / LiquidUI Design System — Options Console */
+/* Liquid Glass / Clear Optical Translucent Design System — Options Console */
 :root {
   color-scheme: light dark;
 
-  /* LiquidUI Base Palette (Light) */
-  --page: #ffffff;
-  --ink: #000000;
-  --soft: #6e6e73;
-  --faint: rgba(0, 0, 0, 0.36);
-  --line: #e3e3e6;
-  --block: #f5f5f7;
+  --page: #f5f7fb;
+  --ink: #0a0a0d;
+  --soft: rgba(15, 18, 28, 0.62);
+  --faint: rgba(15, 18, 28, 0.38);
+  --line: rgba(15, 18, 28, 0.085);
+  --block: rgba(255, 255, 255, 0.42);
 
-  /* Accent & Semantic Colors */
   --lg-accent: #007aff;
-  --lg-accent-bright: #0088ff;
-  --lg-spark: #ff5e2b;
-  --lg-ok: #1b8a3a;
+  --lg-spark: #ff5a26;
+  --lg-ok: #178038;
   --lg-ok-dot: #34c759;
-  --lg-warn: #b86600;
+  --lg-warn: #b35f00;
   --lg-warn-dot: #ff9500;
-  --lg-err: #e12328;
+  --lg-err: #d70015;
   --lg-err-dot: #ff3b30;
 
-  /* Switch Tokens (LiquidUI) */
-  --lg-switch-on: #34c759;
-  --lg-switch-off: rgba(0, 0, 0, 0.114);
+  --lg-switch-on: rgba(52, 199, 89, 0.88);
+  --lg-switch-off: rgba(15, 18, 28, 0.12);
 
-  /* Liquid Glass Surface Tokens (Light) */
-  --lg-bg: rgba(253, 253, 253, 0.72);
-  --lg-bg-hover: rgba(255, 255, 255, 0.86);
-  --lg-item-hover: rgba(0, 0, 0, 0.06);
-  --lg-item-active: rgba(0, 0, 0, 0.11);
-  --lg-blur: blur(14px) saturate(1.45);
+  /* Clear Optical Liquid Glass Tokens (Light — 真正清透、低雾度、强边缘折光) */
+  --lg-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.22) 52%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  --lg-bg-hover: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.7) 0%,
+    rgba(255, 255, 255, 0.34) 52%,
+    rgba(255, 255, 255, 0.52) 100%
+  );
+  --lg-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.3) 34%,
+    rgba(255, 255, 255, 0.1) 64%,
+    rgba(255, 255, 255, 0.66) 100%
+  );
+  --lg-blur: blur(20px) saturate(1.9) contrast(1.03) brightness(1.03);
   --lg-shadow:
-    inset 0 1px 0.5px rgba(255, 255, 255, 0.88),
-    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.36),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
-    0 0 0 0.5px rgba(0, 0, 0, 0.12),
-    0 8px 20px -4px rgba(0, 0, 0, 0.075);
+    inset 0 1px 1px rgba(255, 255, 255, 0.82),
+    inset 0 -1px 1.5px rgba(15, 23, 42, 0.05),
+    0 0 0 0.5px rgba(15, 23, 42, 0.08),
+    0 10px 26px -6px rgba(15, 23, 42, 0.11),
+    0 2px 6px -1px rgba(15, 23, 42, 0.045);
 
-  --lg-prominent-bg: linear-gradient(180deg, rgba(16, 138, 255, 0.92), rgba(0, 122, 255, 0.96));
+  --lg-prominent-bg: linear-gradient(
+    165deg,
+    rgba(46, 158, 255, 0.78) 0%,
+    rgba(0, 118, 255, 0.66) 52%,
+    rgba(0, 102, 240, 0.8) 100%
+  );
+  --lg-prominent-rim: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(195, 228, 255, 0.34) 38%,
+    rgba(255, 255, 255, 0.12) 66%,
+    rgba(165, 214, 255, 0.6) 100%
+  );
   --lg-prominent-shadow:
-    inset 0 1px 0.75px rgba(255, 255, 255, 0.45),
-    inset 0 -1px 1px rgba(0, 44, 120, 0.2),
-    0 0 0 0.5px rgba(0, 95, 210, 0.28),
-    0 6px 16px -3px rgba(0, 122, 255, 0.34);
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.58),
+    inset 0 -1.5px 2px rgba(0, 48, 140, 0.24),
+    0 0 0 0.5px rgba(0, 102, 235, 0.24),
+    0 10px 24px -5px rgba(0, 122, 255, 0.42);
 
-  --lg-field-bg: rgba(120, 120, 128, 0.075);
-  --lg-field-focus-bg: rgba(255, 255, 255, 0.92);
-  --lg-specular-color: rgba(255, 255, 255, 0.72);
+  --lg-item-hover: rgba(255, 255, 255, 0.44);
+  --lg-item-active: rgba(255, 255, 255, 0.64);
+  --lg-field-bg: rgba(255, 255, 255, 0.38);
+  --lg-field-focus-bg: rgba(255, 255, 255, 0.72);
+  --lg-specular-color: rgba(255, 255, 255, 0.84);
 
-  --code-bg: #161617;
+  --code-bg: rgba(16, 18, 24, 0.88);
   --code-ink: #f5f5f7;
-  --code-border: rgba(0, 0, 0, 0.12);
+  --code-border: rgba(255, 255, 255, 0.12);
 
-  --ambient-a: rgba(255, 118, 64, 0.12);
-  --ambient-b: rgba(0, 122, 255, 0.11);
+  /* 清透多色光晕基底 */
+  --ambient-a: rgba(255, 112, 54, 0.24);
+  --ambient-b: rgba(0, 128, 255, 0.24);
+  --ambient-c: rgba(168, 85, 247, 0.16);
 
   --sidebar-width: 224px;
   --toolbar-height: 76px;
@@ -67,56 +94,84 @@
   :root {
     color-scheme: dark;
 
-    /* LiquidUI Base Palette (Dark) */
-    --page: #000000;
+    --page: #07080d;
     --ink: #ffffff;
-    --soft: #98989d;
-    --faint: rgba(255, 255, 255, 0.36);
-    --line: #2c2c2e;
-    --block: #161617;
+    --soft: rgba(240, 244, 255, 0.66);
+    --faint: rgba(240, 244, 255, 0.36);
+    --line: rgba(255, 255, 255, 0.11);
+    --block: rgba(255, 255, 255, 0.06);
 
-    --lg-accent: #0a84ff;
-    --lg-accent-bright: #3399ff;
-    --lg-spark: #ff7d47;
-    --lg-ok: #30d158;
+    --lg-accent: #1a90ff;
+    --lg-spark: #ff824d;
+    --lg-ok: #34d363;
     --lg-ok-dot: #30d158;
     --lg-warn: #ffd60a;
     --lg-warn-dot: #ffd60a;
     --lg-err: #ff898d;
     --lg-err-dot: #ff453a;
 
-    --lg-switch-on: #30d158;
-    --lg-switch-off: rgba(255, 255, 255, 0.12);
+    --lg-switch-on: rgba(48, 209, 88, 0.85);
+    --lg-switch-off: rgba(255, 255, 255, 0.14);
 
-    /* Liquid Glass Surface Tokens (Dark) */
-    --lg-bg: rgba(38, 38, 42, 0.72);
-    --lg-bg-hover: rgba(54, 54, 60, 0.8);
-    --lg-item-hover: rgba(255, 255, 255, 0.1);
-    --lg-item-active: rgba(255, 255, 255, 0.16);
-    --lg-blur: blur(16px) saturate(1.5);
+    /* Clear Optical Liquid Glass Tokens (Dark) */
+    --lg-bg: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.045) 52%,
+      rgba(255, 255, 255, 0.1) 100%
+    );
+    --lg-bg-hover: linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.08) 52%,
+      rgba(255, 255, 255, 0.15) 100%
+    );
+    --lg-rim: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.46) 0%,
+      rgba(255, 255, 255, 0.14) 35%,
+      rgba(255, 255, 255, 0.05) 65%,
+      rgba(255, 255, 255, 0.28) 100%
+    );
+    --lg-blur: blur(22px) saturate(1.9) brightness(1.08);
     --lg-shadow:
-      inset 0 0.75px 0.5px rgba(255, 255, 255, 0.25),
-      inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.15),
+      inset 0 1px 0.75px rgba(255, 255, 255, 0.26),
+      inset 0 -1px 1px rgba(0, 0, 0, 0.26),
       0 0 0 0.5px rgba(0, 0, 0, 0.45),
-      0 10px 24px -4px rgba(0, 0, 0, 0.5);
+      0 14px 32px -6px rgba(0, 0, 0, 0.58);
 
-    --lg-prominent-bg: linear-gradient(180deg, rgba(28, 146, 255, 0.9), rgba(10, 132, 255, 0.94));
+    --lg-prominent-bg: linear-gradient(
+      165deg,
+      rgba(42, 156, 255, 0.72) 0%,
+      rgba(10, 126, 255, 0.58) 52%,
+      rgba(10, 114, 245, 0.74) 100%
+    );
+    --lg-prominent-rim: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.68) 0%,
+      rgba(155, 212, 255, 0.24) 38%,
+      rgba(255, 255, 255, 0.08) 66%,
+      rgba(120, 195, 255, 0.44) 100%
+    );
     --lg-prominent-shadow:
-      inset 0 1px 0.75px rgba(255, 255, 255, 0.36),
-      inset 0 -1px 1px rgba(0, 32, 96, 0.32),
-      0 0 0 0.5px rgba(10, 132, 255, 0.4),
-      0 8px 20px -4px rgba(10, 132, 255, 0.44);
+      inset 0 1.25px 1px rgba(255, 255, 255, 0.45),
+      inset 0 -1.5px 2px rgba(0, 32, 100, 0.36),
+      0 0 0 0.5px rgba(64, 160, 255, 0.3),
+      0 12px 28px -4px rgba(10, 132, 255, 0.46);
 
-    --lg-field-bg: rgba(255, 255, 255, 0.075);
-    --lg-field-focus-bg: rgba(34, 34, 38, 0.92);
-    --lg-specular-color: rgba(255, 255, 255, 0.22);
+    --lg-item-hover: rgba(255, 255, 255, 0.12);
+    --lg-item-active: rgba(255, 255, 255, 0.2);
+    --lg-field-bg: rgba(255, 255, 255, 0.07);
+    --lg-field-focus-bg: rgba(255, 255, 255, 0.12);
+    --lg-specular-color: rgba(255, 255, 255, 0.28);
 
-    --code-bg: #111113;
+    --code-bg: rgba(12, 14, 20, 0.78);
     --code-ink: #f5f5f7;
-    --code-border: rgba(255, 255, 255, 0.1);
+    --code-border: rgba(255, 255, 255, 0.12);
 
-    --ambient-a: rgba(255, 118, 64, 0.16);
-    --ambient-b: rgba(10, 132, 255, 0.17);
+    --ambient-a: rgba(255, 112, 54, 0.26);
+    --ambient-b: rgba(10, 136, 255, 0.28);
+    --ambient-c: rgba(191, 90, 242, 0.2);
   }
 }
 
@@ -146,16 +201,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-/* 柔和顶部环境光场，让悬浮的液态玻璃胶囊拥有真实的折射色深 */
+/* 全视口柔和环境光场，让页面顶部、中部和底部的透明玻璃始终有色泽可折射 */
 .ambient-field {
   position: fixed;
-  inset: -60px 0 auto 0;
-  height: 320px;
+  inset: -60px 0 0 0;
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(42% 72% at 64% 8%, var(--ambient-b), transparent 72%),
-    radial-gradient(36% 64% at 86% 18%, var(--ambient-a), transparent 74%);
+    radial-gradient(40% 42% at 68% 8%, var(--ambient-b), transparent 68%),
+    radial-gradient(36% 40% at 88% 22%, var(--ambient-a), transparent 70%),
+    radial-gradient(42% 46% at 20% 72%, var(--ambient-c), transparent 72%);
 }
 
 button,
@@ -183,7 +238,7 @@ code {
   color: var(--ink);
 }
 
-/* ---------- 通用液态玻璃表面 ---------- */
+/* ---------- Clear Optical Liquid Glass Surface (菲涅尔 135° 渐变描边) ---------- */
 .lg-surface {
   position: relative;
   isolation: isolate;
@@ -191,7 +246,27 @@ code {
   backdrop-filter: var(--lg-blur);
   -webkit-backdrop-filter: var(--lg-blur);
   box-shadow: var(--lg-shadow);
-  transition: background-color 180ms ease, transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+  transition: background 180ms ease, transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 200ms ease;
+}
+
+.lg-surface::before,
+.lg-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: var(--lg-rim);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lg-button::before {
+  background: var(--lg-prominent-rim);
 }
 
 [data-lg-specular]::after {
@@ -201,10 +276,11 @@ code {
   border-radius: inherit;
   pointer-events: none;
   opacity: 0;
+  z-index: 1;
   background: radial-gradient(
-    130px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
+    135px circle at var(--lg-mx, 50%) var(--lg-my, 50%),
     var(--lg-specular-color),
-    transparent 68%
+    transparent 65%
   );
   transition: opacity 220ms ease;
 }
@@ -223,7 +299,7 @@ code {
   margin: 0 auto;
 }
 
-/* ---------- 极简平面侧边栏 (LiquidUI 风格，无灰框无硬线) ---------- */
+/* ---------- 极简平面侧边栏 ---------- */
 .sidebar {
   position: sticky;
   top: 0;
@@ -250,7 +326,8 @@ code {
   height: 28px;
   flex: 0 0 auto;
   border-radius: 8px;
-  background: rgba(255, 94, 43, 0.13);
+  background: rgba(255, 90, 38, 0.14);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.5);
   color: var(--lg-spark);
 }
 
@@ -354,7 +431,7 @@ code {
   flex-direction: column;
 }
 
-/* 顶部渐隐幕布 + 悬浮 Liquid Glass 胶囊工具栏 */
+/* 极轻通透顶部渐隐，让滚入文字清晰穿过悬浮透明玻璃胶囊下方 */
 .top-toolbar {
   position: sticky;
   top: 0;
@@ -363,8 +440,8 @@ code {
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    var(--page) 36%,
-    color-mix(in srgb, var(--page) 78%, transparent) 72%,
+    color-mix(in srgb, var(--page) 62%, transparent) 0%,
+    color-mix(in srgb, var(--page) 18%, transparent) 60%,
     transparent 100%
   );
 }
@@ -405,7 +482,7 @@ code {
   height: 6px;
   border-radius: 50%;
   background: var(--lg-warn-dot);
-  box-shadow: 0 0 0 2.5px rgba(255, 149, 0, 0.22);
+  box-shadow: 0 0 0 2.5px rgba(255, 149, 0, 0.25);
 }
 
 .status-msg,
@@ -428,7 +505,6 @@ code {
   color: var(--lg-err);
 }
 
-/* LiquidUI Concentric Capsule Toolbar (outer 999px, padding 4px, inner 999px) */
 .lg-toolbar.toolbar-actions {
   pointer-events: auto;
   display: inline-flex;
@@ -440,6 +516,8 @@ code {
 }
 
 .lg-toolbar-item {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -476,6 +554,7 @@ code {
 
 .lg-button.lg-prominent {
   position: relative;
+  z-index: 2;
   isolation: isolate;
   display: inline-flex;
   align-items: center;
@@ -486,9 +565,12 @@ code {
   border-radius: 999px;
   background: var(--lg-prominent-bg);
   color: #ffffff;
+  backdrop-filter: blur(18px) saturate(1.9);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9);
   box-shadow: var(--lg-prominent-shadow);
   font-size: 13px;
   font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 40, 110, 0.22);
   cursor: pointer;
   white-space: nowrap;
   transition: filter 150ms ease, transform 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -503,7 +585,7 @@ code {
   -webkit-text-stroke: 0.25px;
 }
 
-/* ---------- 扁平内容平面 (瑞士间距节奏: 8px / 18px / 44px) ---------- */
+/* ---------- 扁平内容平面 ---------- */
 .page-container {
   width: 100%;
   max-width: 720px;
@@ -596,7 +678,7 @@ code {
   width: 100%;
 }
 
-/* ---------- LiquidUI 63×28 药丸液态开关 ---------- */
+/* ---------- LiquidUI 药丸液态开关 ---------- */
 .lg-switch,
 .toggle-switch {
   position: relative;
@@ -620,6 +702,9 @@ code {
   inset: 0;
   border-radius: 999px;
   background: var(--lg-switch-off);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(255, 255, 255, 0.25);
   transition: background-color 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -631,25 +716,27 @@ code {
   left: 2px;
   top: 2px;
   border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14), 0 3px 10px rgba(0, 0, 0, 0.08);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 255, 0.88));
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 1),
+    0 2px 6px rgba(0, 0, 0, 0.16);
   transition:
     transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1),
     width 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 180ms ease,
+    background 180ms ease,
     box-shadow 180ms ease;
 }
 
-/* 按压态：模拟 LiquidUI 拇指化为透明折射液态透镜 */
+/* 按压态：透明液态透镜 */
 .lg-switch:active .toggle-track::before {
   width: 38px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(8px) saturate(1.6);
-  -webkit-backdrop-filter: blur(8px) saturate(1.6);
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(10px) saturate(1.9);
+  -webkit-backdrop-filter: blur(10px) saturate(1.9);
   box-shadow:
-    inset 0 1px 0.75px rgba(255, 255, 255, 0.9),
-    inset 0 -0.5px 0.5px rgba(255, 255, 255, 0.45),
-    0 2px 10px rgba(0, 0, 0, 0.16);
+    inset 0 1.25px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -0.75px 0.75px rgba(255, 255, 255, 0.45),
+    0 3px 12px rgba(0, 0, 0, 0.18);
 }
 
 .lg-switch input:checked + .toggle-track {
@@ -669,7 +756,7 @@ code {
   outline-offset: 2px;
 }
 
-/* ---------- LiquidUI 胶囊输入框与连续圆角文本域 ---------- */
+/* ---------- 清透玻璃胶囊输入框与文本域 ---------- */
 .lg-field,
 input[type="text"],
 input[type="number"],
@@ -680,10 +767,14 @@ input[type="time"] {
   border: 0;
   border-radius: 999px;
   background: var(--lg-field-bg);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
   color: var(--ink);
   font-size: 14px;
   line-height: 1.4;
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.42),
+    inset 0 0 0 1px var(--line);
   transition: background-color 160ms ease, box-shadow 180ms ease;
 }
 
@@ -695,11 +786,15 @@ input[type="time"] {
   border: 0;
   border-radius: 20px;
   background: var(--lg-field-bg);
+  backdrop-filter: blur(14px) saturate(1.6);
+  -webkit-backdrop-filter: blur(14px) saturate(1.6);
   color: var(--ink);
   font-size: 13.5px;
   line-height: 1.6;
   resize: vertical;
-  box-shadow: inset 0 0 0 1px var(--line);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.36),
+    inset 0 0 0 1px var(--line);
   transition: background-color 160ms ease, box-shadow 180ms ease;
 }
 
@@ -713,7 +808,7 @@ input[type="time"]:focus,
   background: var(--lg-field-focus-bg);
   box-shadow:
     inset 0 0 0 1.5px var(--lg-accent),
-    0 0 0 3.5px color-mix(in srgb, var(--lg-accent) 20%, transparent);
+    0 0 0 3.5px color-mix(in srgb, var(--lg-accent) 22%, transparent);
 }
 
 /* ---------- LiquidUI 分段切换器与定时选择器 ---------- */
@@ -735,6 +830,7 @@ input[type="time"]:focus,
 
 .lg-seg-option {
   position: relative;
+  z-index: 2;
   display: inline-flex;
   cursor: pointer;
 }
@@ -757,7 +853,7 @@ input[type="time"]:focus,
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;
-  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .lg-seg-option:hover .lg-seg-face {
@@ -765,19 +861,21 @@ input[type="time"]:focus,
 }
 
 .lg-seg-option input:checked + .lg-seg-face {
-  background: var(--page);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.64));
   color: var(--ink);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1), 0 3px 12px rgba(0, 0, 0, 0.1);
+  box-shadow:
+    inset 0 1px 0.75px rgba(255, 255, 255, 0.95),
+    0 2px 10px rgba(15, 23, 42, 0.12);
 }
 
 @media (prefers-color-scheme: dark) {
   .lg-seg-option input:checked + .lg-seg-face {
-    background: rgba(255, 255, 255, 0.16);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.13));
     color: #ffffff;
     box-shadow:
-      inset 0 0.75px 0.5px rgba(255, 255, 255, 0.24),
-      0 2px 10px rgba(0, 0, 0, 0.35);
+      inset 0 1px 0.75px rgba(255, 255, 255, 0.36),
+      0 3px 12px rgba(0, 0, 0, 0.38);
   }
 }
 
@@ -843,7 +941,8 @@ input[type="time"]:focus,
   margin-right: 4px;
 }
 
-.lg-chip.preset-tag {
+.lg-chip.preset-tag,
+.lg-chip.time-preset-tag {
   display: inline-flex;
   align-items: center;
   min-height: 28px;
@@ -851,6 +950,9 @@ input[type="time"]:focus,
   border: 0;
   border-radius: 999px;
   background: var(--lg-field-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px var(--line);
   color: var(--soft);
   font-size: 12px;
   font-weight: 500;
@@ -858,12 +960,14 @@ input[type="time"]:focus,
   transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
-.lg-chip.preset-tag:hover {
-  background: color-mix(in srgb, var(--lg-accent) 14%, transparent);
+.lg-chip.preset-tag:hover,
+.lg-chip.time-preset-tag:hover {
+  background: color-mix(in srgb, var(--lg-accent) 16%, transparent);
   color: var(--lg-accent);
 }
 
-.lg-chip.preset-tag:active {
+.lg-chip.preset-tag:active,
+.lg-chip.time-preset-tag:active {
   transform: scale(0.97);
 }
 
@@ -877,7 +981,6 @@ input[type="time"]:focus,
   font-size: 16px;
 }
 
-/* 同心圆角快捷 Emoji 玻璃胶囊坞 */
 .lg-emoji-dock.quick-emojis {
   display: inline-flex;
   align-items: center;
@@ -888,6 +991,8 @@ input[type="time"]:focus,
 }
 
 .quick-emoji-btn {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -969,7 +1074,7 @@ input[type="time"]:focus,
   font-variant-numeric: tabular-nums;
 }
 
-/* ---------- 发送节奏 3 列瑞士网格 (无嵌套盒子) ---------- */
+/* ---------- 发送节奏 3 列瑞士网格 ---------- */
 .fields-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1014,7 +1119,7 @@ input[type="time"]:focus,
   color: var(--faint);
 }
 
-/* ---------- Liquid Glass 独立胶囊按钮 ---------- */
+/* ---------- 清透玻璃胶囊按钮 ---------- */
 .tool-actions-row {
   display: flex;
   align-items: center;
@@ -1065,6 +1170,9 @@ input[type="time"]:focus,
   padding: 14px;
   border-radius: 20px;
   background: var(--block);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 0 0 0.5px var(--line);
   max-height: 220px;
   overflow-y: auto;
 }
@@ -1075,8 +1183,8 @@ input[type="time"]:focus,
   gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: var(--page);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  background: var(--lg-bg);
+  box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.45), 0 1px 3px rgba(0, 0, 0, 0.06);
   font-size: 12.5px;
 }
 
@@ -1104,7 +1212,7 @@ input[type="time"]:focus,
   padding: 2px 4px;
 }
 
-/* ---------- 独立可交互玻璃披露面板 (Douasa 法则 1: 整块可点击交互才做玻璃卡片并悬停微抬升) ---------- */
+/* ---------- 独立可交互清透玻璃披露面板 ---------- */
 .disclosure-panel {
   border-radius: 24px;
   overflow: hidden;
@@ -1115,6 +1223,8 @@ input[type="time"]:focus,
 }
 
 .disclosure-summary {
+  position: relative;
+  z-index: 2;
   list-style: none;
   display: flex;
   align-items: center;
@@ -1147,6 +1257,8 @@ input[type="time"]:focus,
 }
 
 .disclosure-body {
+  position: relative;
+  z-index: 2;
   padding: 0 22px 22px;
   display: flex;
   flex-direction: column;
@@ -1154,7 +1266,7 @@ input[type="time"]:focus,
   animation: lg-enter 280ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* ---------- 代码块与 JSON 编辑器 (LiquidUI 18px 连续圆角) ---------- */
+/* ---------- 代码块与 JSON 编辑器 ---------- */
 .code-textarea,
 #selectorOverrides {
   width: 100%;
@@ -1163,6 +1275,8 @@ input[type="time"]:focus,
   border: 0;
   border-radius: 18px;
   background: var(--code-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   color: var(--code-ink);
   box-shadow: inset 0 0 0 1px var(--code-border);
   font-family: var(--font-mono);
@@ -1184,6 +1298,8 @@ pre {
   padding: 16px;
   border-radius: 18px;
   background: var(--code-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: inset 0 0 0 1px var(--code-border);
   color: var(--code-ink);
   font-family: var(--font-mono);
@@ -1195,7 +1311,7 @@ pre {
   word-break: break-all;
 }
 
-/* ---------- 液态玻璃 Toast 浮层 ---------- */
+/* ---------- 液态玻璃 Toast ---------- */
 .toast-popup {
   position: fixed;
   top: 20px;
